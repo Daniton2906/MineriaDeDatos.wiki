@@ -1,32 +1,32 @@
 Introducción:
 
-	Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día son más las personas que cuentan con un servicio de este tipo, y con el basto catálogo que tienden a ofrecer, surge la seria duda de qué película podría ser del gusto del usuario. Considerando que una persona cuenta con una serie de preferencias, el sitio web le permite estar constantemente calificando los filmes que la plataforma ofrece, teniendo un sistema (hasta hace poco) de cinco estrelllas, siendo estas un medidor de qué tanto le gustó al usuario dicho filme.
+Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día son más las personas que cuentan con un servicio de este tipo, y con el basto catálogo que tienden a ofrecer, surge la seria duda de qué película podría ser del gusto del usuario. Considerando que una persona cuenta con una serie de preferencias, el sitio web le permite estar constantemente calificando los filmes que la plataforma ofrece, teniendo un sistema (hasta hace poco) de cinco estrelllas, siendo estas un medidor de qué tanto le gustó al usuario dicho filme.
 
-	Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
+Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
 
 
 Temática o problemática central y describir cómo se abordará inicialmente:
 
-	El proyecto se enfocará en el catálogo de filmes que la platatorma de straming Netflix ofrece, y junto a ello con el historial de calificaciones que cada usuario le ha dado a las películas que ha visto considerando además la fecha en que se hizo. Con esto se buscará predecir cómo es que una persona calificará un filme dada una serie de evaluaciones que realizó.
+El proyecto se enfocará en el catálogo de filmes que la platatorma de straming Netflix ofrece, y junto a ello con el historial de calificaciones que cada usuario le ha dado a las películas que ha visto considerando además la fecha en que se hizo. Con esto se buscará predecir cómo es que una persona calificará un filme dada una serie de evaluaciones que realizó.
 
-	Para la plataforma resulta importante el poder recomendar correctamente a sus usuarios qué filme ver, sin embargo los gustos resultan inestables por lo que cosas vagas como temáticas comunes o géneros en partícular pueden no ser información suficiente, ya que nes probable que alguien que le haya gustado “Star Wars” no tenga la misma opinión de una obra como “Battlefield Earth”, siendo que ambas cintas son de ciencia ficción.
+Para la plataforma resulta importante el poder recomendar correctamente a sus usuarios qué filme ver, sin embargo los gustos resultan inestables por lo que cosas vagas como temáticas comunes o géneros en partícular pueden no ser información suficiente, ya que nes probable que alguien que le haya gustado “Star Wars” no tenga la misma opinión de una obra como “Battlefield Earth”, siendo que ambas cintas son de ciencia ficción.
 
-	Sin embargo, resulta favorable el que Netflix cuente con un sistema constante de calificación, en que cada vez que un usuario ve una cinta, se le de la opción de ponerle una nota de uno a cinco, lo que permite tener un historial de opiniones de gran parte de los usuarios que visitan la plataforma. Así, lo que se pretende es predecir la posible calificación que un usuario le dará a una película dada la opinión que gente con gustos parecidos ha tenido.
+Sin embargo, resulta favorable el que Netflix cuente con un sistema constante de calificación, en que cada vez que un usuario ve una cinta, se le de la opción de ponerle una nota de uno a cinco, lo que permite tener un historial de opiniones de gran parte de los usuarios que visitan la plataforma. Así, lo que se pretende es predecir la posible calificación que un usuario le dará a una película dada la opinión que gente con gustos parecidos ha tenido.
 
-	Por ejemplo: Si una serie de usuarios calificó unas películas de la siguiente forma:
+Por ejemplo: Si una serie de usuarios calificó unas películas de la siguiente forma:
 		-Star Wars : 5/5
 		-The Godfather: 3/5
 		-Bee Movie: 4/5
 		-Shrek: 1/5
 		-Shrek 2: 5/5
 
-	Y un usuario nuevo calificó unos filmes de la siguiente manera:
+Y un usuario nuevo calificó unos filmes de la siguiente manera:
 		-Star Wars : 5/5
 		-The Godfather: 3/5
 		-Forest Gump: 2/5
 		-Bee Movie: 4/5
 		-Shrek: 1/5
 
-	Es bastante probable que a “Shrek 2” le ponga un 5/5. Por lo que el sitio debería recomendarle esta cinta al usuario dado su historial de preferencias. 
+Es bastante probable que a “Shrek 2” le ponga un 5/5. Por lo que el sitio debería recomendarle esta cinta al usuario dado su historial de preferencias. 
 
-	Además se cuenta con la fecha en
+Además se cuenta con la fecha en
