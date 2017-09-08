@@ -29,4 +29,4 @@ Y un usuario nuevo calificó ese mismo día unos filmes de la siguiente manera:
 
 Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a “Shrek 2” un 5/5. Por lo que el sitio debería recomendar esta cinta dado el historial de preferencias de la persona.
 
-Así es como se pretende abordar la problemática tal que se pueda 
+Este algoritmo sige la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llege a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
