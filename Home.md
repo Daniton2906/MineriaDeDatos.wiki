@@ -14,18 +14,18 @@ Para la plataforma resulta importante el poder recomendar correctamente a sus us
 Sin embargo, resulta favorable el que Netflix cuente con un sistema constante de calificación, en que cada vez que un usuario ve una cinta, se le de la opción de ponerle una nota de uno a cinco, lo que permite tener un historial de opiniones de gran parte de los usuarios que visitan la plataforma. Así, lo que se pretende es predecir la posible calificación que un usuario le dará a una película dada la opinión que gente con gustos parecidos ha tenido.
 
 Por ejemplo: Si una serie de usuarios calificó unas películas de la siguiente forma:
-*Star Wars : 5/5
-*The Godfather: 3/5
-*Bee Movie: 4/5
-*Shrek: 1/5
-*Shrek 2: 5/5
+* Star Wars : 5/5
+* The Godfather: 3/5
+* Bee Movie: 4/5
+* Shrek: 1/5
+* Shrek 2: 5/5
 
 Y un usuario nuevo calificó unos filmes de la siguiente manera:
-*Star Wars : 5/5
-*The Godfather: 3/5
-*Forest Gump: 2/5
-*Bee Movie: 4/5
-*Shrek: 1/5
+* Star Wars : 5/5
+* The Godfather: 3/5
+* Forest Gump: 2/5
+* Bee Movie: 4/5
+* Shrek: 1/5
 
 Es bastante probable que a “Shrek 2” le ponga un 5/5. Por lo que el sitio debería recomendarle esta cinta al usuario dado su historial de preferencias. 
 
