@@ -1,11 +1,11 @@
-Introducción:
+### Introducción:
 
 Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día son más las personas que cuentan con un servicio de este tipo, y con el basto catálogo que tienden a ofrecer, surge la seria duda de qué película podría ser del gusto del usuario. Considerando que una persona cuenta con una serie de preferencias, el sitio web le permite estar constantemente calificando los filmes que la plataforma ofrece, teniendo un sistema (hasta hace poco) de cinco estrelllas, siendo estas un medidor de qué tanto le gustó al usuario dicho filme.
 
 Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
 
 
-Temática o problemática central y describir cómo se abordará inicialmente:
+### Temática o problemática central y describir cómo se abordará inicialmente:
 
 El proyecto se enfocará en el catálogo de filmes que la platatorma de straming Netflix ofrece, y junto a ello con el historial de calificaciones que cada usuario le ha dado a las películas que ha visto considerando además la fecha en que se hizo. Con esto se buscará predecir cómo es que una persona calificará un filme dada una serie de evaluaciones que realizó.
 
