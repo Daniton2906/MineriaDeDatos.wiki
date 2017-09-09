@@ -8,13 +8,13 @@ Con la minería de datos resulta posible entonces el predecir cual será el gust
 ### Descripción de los datos:
 
 
-Este datatset fue construido para una competición que organizó Netflix llamada Netflix Prize, la cual consistía en que cada equipo creara algoritmos que predijeran los raitings de las películas. Para mas detalles acerca del premio ver http://www.netflixprize.com
+{{justificado|'''Este datatset fue construido para una competición que organizó Netflix llamada Netflix Prize, la cual consistía en que cada equipo creara algoritmos que predijeran los raitings de las películas. Para mas detalles acerca del premio ver http://www.netflixprize.com
 Este dataset contiene mas de 100 millones de raitings de 480 mil usuarios de Netflix escogidos de manera aleatoria y
 anónima  de mas de 17  mil películas.
 Los datos fueron recolectados entre Octubre de 1998 y Diciembre de 2005. Los raitings son asignados mediante estrellas,
 que son enteros desde el 1 hasta el 5. Para proteger la privacidad de los usuarios, sus nombres fueron reemplazados por
 id generados de manera aleatoria. La fecha de cada raiting, el título y el año de lanzamiento de cada película también
-fueron provistos.
+fueron provistos. '''}}
 
 ### Exploración de los datos:
 
