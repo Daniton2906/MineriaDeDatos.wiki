@@ -22,7 +22,8 @@ se distribuye de la siguiente manera, la primera línea corresponde al id de una
 línea que le sigue contiene el raiting que un usuario le dio y la fecha en el siguiente formato:
 CostumerID, Rating, Date.
 Esto se puede apreciar en la siguiente imagen:
-![](https://ibb.co/hZByOa)
+![](http://i44.photobucket.com/albums/f18/alv17/foto_zpsq1znx2hy.png)
+
 El id de la película es 1 mientras que por ejeplo en primer usuario 1488844 votó 3 estrellas el 6 de Septiembre de 2005
 
 ### Temática o problemática central y describir cómo se abordará inicialmente:
