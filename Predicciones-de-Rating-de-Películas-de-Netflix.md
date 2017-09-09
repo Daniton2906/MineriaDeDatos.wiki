@@ -14,7 +14,7 @@ anónima  de mas de 17  mil películas.
 Los datos fueron recolectados entre Octubre de 1998 y Diciembre de 2005. Los raitings son asignados mediante estrellas,
 que son enteros desde el 1 hasta el 5. Para proteger la privacidad de los usuarios, sus nombres fueron reemplazados por
 id generados de manera aleatoria. La fecha de cada raiting, el título y el año de lanzamiento de cada película también
-fueron provistos. '''}}
+fueron provistos.'''}}
 
 ### Exploración de los datos:
 
