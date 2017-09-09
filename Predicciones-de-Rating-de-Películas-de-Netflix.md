@@ -23,6 +23,8 @@ línea que le sigue contiene el raiting que un usuario le dio y la fecha en el s
 CostumerID, Rating, Date.
 Esto se puede apreciar en la siguiente imagen:
 
+El id de la película es 1 mientras que por ejeplo en primer usuario 1488844 votó 3 estrellas el 6 de Septiembre de 2005
+
 ### Temática o problemática central y describir cómo se abordará inicialmente:
 
 El proyecto se enfocará en el catálogo de filmes que la platatorma de straming Netflix ofrece, y junto a ello con el historial de calificaciones que cada usuario le ha dado a las películas que ha visto considerando además la fecha en que se hizo. Con esto se buscará predecir cómo es que una persona calificará un filme dada una serie de evaluaciones que realizó.
