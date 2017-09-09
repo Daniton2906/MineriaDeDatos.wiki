@@ -1,6 +1,6 @@
 ![](https://d2ygrtdi28m8fp.cloudfront.net/corporateAssets/Netflix_Logo_DigitalVideo_0701.jpg)
 ### Introducción:
-![](https://ibb.co/hZByOa)
+
 Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día son más las personas que cuentan con un servicio de este tipo, y con el basto catálogo que tienden a ofrecer, surge la seria duda de qué película podría ser del gusto del usuario. Considerando que una persona cuenta con una serie de preferencias, el sitio web le permite estar constantemente calificando los filmes que la plataforma ofrece, teniendo un sistema (hasta hace poco) de cinco estrelllas, siendo estas un medidor de qué tanto le gustó al usuario dicho filme.
 
 Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
@@ -22,7 +22,7 @@ se distribuye de la siguiente manera, la primera línea corresponde al id de una
 línea que le sigue contiene el raiting que un usuario le dio y la fecha en el siguiente formato:
 CostumerID, Rating, Date.
 Esto se puede apreciar en la siguiente imagen:
-
+![](https://ibb.co/hZByOa)
 El id de la película es 1 mientras que por ejeplo en primer usuario 1488844 votó 3 estrellas el 6 de Septiembre de 2005
 
 ### Temática o problemática central y describir cómo se abordará inicialmente:
