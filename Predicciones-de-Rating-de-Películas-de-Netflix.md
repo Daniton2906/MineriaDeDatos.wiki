@@ -5,7 +5,7 @@ Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día 
 
 Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
 
-###Descripción de los datos:
+### Descripción de los datos:
 
 ### Temática o problemática central y describir cómo se abordará inicialmente:
 
