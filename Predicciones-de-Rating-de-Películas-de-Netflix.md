@@ -53,3 +53,11 @@ Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a 
 Este algoritmo sige la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llege a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
 
 ![Evaluaciones por película](http://gdurl.com/kyH8)
+
+### Retroalimentación del Hito 1:
+
+Posterior a la entrega del primer hito, se organizó una reunión con la profesora Bárbara Poblete en la que se aconsejaron una serie de métodos y formas de realizar el proyecto. En particular se intentó implementar la factorización matricial dado que en python hay una serie de librerías que apoyan esta metodología y que podían permitir lograr el objetivo del proyecto. Además se aconsejó el usar una librería desarrollada en la Universidad Católica la cual sirve para hacer problemas muy parecidos al que se tenía planteado. 
+
+Respecto a los comentarios de los compañeros, en general había una respecta positiva sobre la presentación en sí a excepción de una serie de problemas que se intentaron mejorar para el hito posterior. Por un lado se criticó el que no quedara claro cual era el objetivo del grupo, ya que la idea de predecir una opinión resultaba muy ambigua, dado eso, se intentó enclarecer que el enfoque del proyecto estaba orientado a las calificaciones que los usuarios ponían sobre las películas de la plataforma.
+
+Por otro lado, la falta de exploración y resultados, por esto, gran parte del hito se dedicó a intentar implementar las distintas librerías y metodologías disponibles para así tener algún resultado y saber si el camino estaba bien enfocado. Lamentablemente no se tuvo tanto éxito como se hubiera deseado en este aspecto dadas las problemáticas presentadas por las mismas librerías.
