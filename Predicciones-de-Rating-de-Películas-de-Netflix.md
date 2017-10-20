@@ -24,7 +24,7 @@ CostumerID, Rating, Date.
 Esto se puede apreciar en la siguiente imagen:
 ![](http://i44.photobucket.com/albums/f18/alv17/foto_zpsq1znx2hy.png)
 
-El id de la película es 1 mientras que por ejeplo en primer usuario 1488844 votó 3 estrellas el 6 de Septiembre de 2005
+El id de la película es 1 mientras que por ejemplo en primer usuario 1488844 votó 3 estrellas el 6 de Septiembre de 2005
 
 ### Temática o problemática central y describir cómo se abordará inicialmente:
 
@@ -60,4 +60,4 @@ Posterior a la entrega del primer hito, se organizó una reunión con la profeso
 
 Respecto a los comentarios de los compañeros, en general había una respecta positiva sobre la presentación en sí a excepción de una serie de problemas que se intentaron mejorar para el hito posterior. Por un lado se criticó el que no quedara claro cual era el objetivo del grupo, ya que la idea de predecir una opinión resultaba muy ambigua, dado eso, se intentó enclarecer que el enfoque del proyecto estaba orientado a las calificaciones que los usuarios ponían sobre las películas de la plataforma.
 
-Por otro lado, la falta de exploración y resultados, por esto, gran parte del hito se dedicó a intentar implementar las distintas librerías y metodologías disponibles para así tener algún resultado y saber si el camino estaba bien enfocado. Lamentablemente no se tuvo tanto éxito como se hubiera deseado en este aspecto dadas las problemáticas presentadas por las mismas librerías.
+Por otro lado, la falta de exploración y resultados, por esto, gran parte del hito se dedicó a intentar implementar las distintas librerías y metodologías disponibles para así tener algún resultado y saber si el camino estaba bien enfocado. Lamentablemente no se tuvo tanto éxito como se hubiera deseado en este aspecto dadas las problemáticas presentadas por las mismas librerías. Asimismo, se recomendó revisar trabajos previos sobre el mismo tema, lo que llevó a que consideráramos fuértemente la ya mencionada librería desarrollada en la PUC, dado su parecido con el trabajo que se estaba desarrollando.
