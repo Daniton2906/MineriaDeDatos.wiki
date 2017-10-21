@@ -156,7 +156,8 @@ El uso del promedio como medio para verificar lo explicado anteriormente podría
 Se decidió usar la técnica de factorización matricial para poder analizar los objetivos planteados en el punto anterior ya que de esta manera podemos obtener factores de latencia para relacionar películas con usuarios y así poder analizar que tan acertado es cada método.
 Se pueden usar varios métodos, en particular nosotros probamos el método SVD que consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen 
 <<IMAGEN>> 
-para poder calcular la posible valoración que la persona u le hará a la película i mediante la siguiente formula <<IMAGEN>>
+para poder calcular la posible valoración que la persona u le hará a la película i mediante la siguiente formula 
+![](http://gdurl.com/N9PU)
 
 Por problemas el importar librerías no se pudo realizar la prueba con el algoritmo antes descrito, por o que aun no se puede analizar la eficacia del este método
 
