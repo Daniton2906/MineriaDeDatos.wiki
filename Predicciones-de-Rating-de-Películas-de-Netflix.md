@@ -144,6 +144,13 @@ La mayoría se concentra en alrededor de 1000 evaluaciones hechas, pero también
 
 Como dato curioso, si bien no sale ilustrado en la figura anterior, el usuario más activo había evaluado casi todas las 17.700 películas. Usuarios con alta cantidad de evaluaciones pueden servir para corrobar la efectividad del predictor (se predice sobre películas que estos usuarios ya evaluaron).
 
+### Promedio de los ratings recibidos por película.
+
+Era necesario corrobar como es la distribucion de los rating recibidos para cada película. Esto para ver si existía una variedad con respecto a la evaluaciones que las películas reciben, es decir, que no haya un exceso de película bien evaluadas o un exceso mal evaluado. El tener esos casos podría entorpecer la funcionamiento del recomendador a desarrollar. Sin embargo, lo que se ve en la siguiente figura es que existe una distribución concentrada en evaluaciones cercanas a las tres estrellas:
+
+![Promedio evaluaciones](http://gdurl.com/MDTq)
+
+El uso del promedio como medio para verificar lo explicado anteriormente podría no ser la mejor manera (algunas películas con pocas evaluaciones podrían tener promedios más sesgados), pero de todas formas permite un buen acercamiento para concluir que existe una distribución más o menos cómoda donde el recomendador pueda funcionar.
 ## Experimento
 
 Se decidió usar la técnica de factorización matricial para poder analizar los objetivos planteados en el punto anterior ya que de esta manera podemos obtener factores de latencia para relacionar películas con usuarios y así poder analizar que tan acertado es cada método.
