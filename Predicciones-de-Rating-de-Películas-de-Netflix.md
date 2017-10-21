@@ -30,12 +30,15 @@ Y un usuario nuevo calificó ese mismo día unos filmes de la siguiente manera:
 
 Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a “Shrek 2” un 5/5. Por lo que el sitio debería recomendar esta cinta dado el historial de preferencias de la persona.
 
-Este algoritmo sige la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llege a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
+Este algoritmo sigue la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llegue a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
 
 ## Descripción de los datos:
 Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (para mas detalles acerca del premio ver http://www.netflixprize.com).
+
 La información entregada consiste en más de 100 millones de evaluaciones (ratings) de cerca de 480 mil usuarios de Netflix escogidos de manera aleatoria y anónima sobre más de 17 mil películas.
+
 Los ratings son asignados mediante estrellas, que son enteros desde el 1 hasta el 5. Los usuarios son caracterizados por una ID única. Junto con esto, se entrega la fecha en que el usuario hizo tal evaluación, fecha que puede estar entre Octubre de 2004 y Diciembre de 2005. Las películas están caracterizadas por un ID único, el nombre de la película y el año de lanzamiento.
+
 Las evaluaciones están clasificadas por película, es decir, cada película tiene agrupada todas las evaluaciones que ha recibido. Entonces, la forma en que los datos es la siguiente:
 
 ![Formato datos](http://gdurl.com/KXOe)
@@ -48,6 +51,7 @@ La información entregada está dividida en cuatro archivos de texto con un peso
 
 ## Exploración de los datos:
 Dada la explicación anterior sobre el formato de los datos, ahora se va a explicar la forma en que se manejaron para su posterior exploración.
+
 Mediante el uso de herramientas de Python, primero se decidió separar cada película con sus evaluaciones en un archivo de texto propio. El siguiente código muestra como se hizo este proceso:
 ```python
 # separate_movies: str -> int
@@ -72,6 +76,7 @@ def separate_movies(filename):
     return contador
 ```
 Esto se hacía para cada uno de los archivos de texto que contenía toda la información. Notar que a la función se le entrega un string filename, que sería el nombre de los archivos a leer.
+
 El motivo de separar la información por películas es que después se iba a poder hacer una reducción menos tediosa de la información, dado que el procesamiento continuo de tal cantidad de datos podría generar retrasos innecesarios.
 Después del procesamiento de los datos, se hicieron distintas separaciones de la información tales como:
 
@@ -136,6 +141,7 @@ A la hora de decidir si esa información es indispensable o no, hay que pensar q
 ![Evaluaciones hechas todos](http://gdurl.com/LtBT)
 
 La mayoría se concentra en alrededor de 1000 evaluaciones hechas, pero también existe una cantidad no menor de usuarios con alrededor de 5000 evaluaciones hechas, se espera poder trabajar mejor con los usuarios entre estas cantidades de evaluaciones.
+
 Como dato curioso, si bien no sale ilustrado en la figura anterior, el usuario más activo había evaluado casi todas las 17.700 películas. Usuarios con alta cantidad de evaluaciones pueden servir para corrobar la efectividad del predictor (se predice sobre películas que estos usuarios ya evaluaron).
 
 ## Experimento
