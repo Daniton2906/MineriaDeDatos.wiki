@@ -74,6 +74,17 @@ def separate_movies(filename):
     return contador
 ```
 
+### Experimento
+
+Se decidio usar la tecnica de factorizacion matricial para poder analizar los objetivos planteados en el punto anterior
+ya que de esta manera podemos obtener facores de latencia para relacionar peliculas con usuarios y asi poder analizar que
+tan acertado es cada metodo.
+Se pueden usar varios metodos, en particular nosotros probamos el metod SVD que consiste en separa la matriz en 3 sub-matices
+U S y U^-1, como se muestra en la imagen <<IMAGEN>> para poder calcular la posible valoracion que la persona u le hara a
+la pelicula i mediante la siguiente formula <<IMAGEN>>
+
+
+
 ### Retroalimentación del Hito 1:
 
 Posterior a la entrega del primer hito, se organizó una reunión con la profesora Bárbara Poblete en la que se aconsejaron una serie de métodos y formas de realizar el proyecto. En particular se intentó implementar la factorización matricial dado que en python hay una serie de librerías que apoyan esta metodología y que podían permitir lograr el objetivo del proyecto. Además se aconsejó el usar la librería pyreclab, la cual sirve para hacer problemas muy parecidos al que se tenía planteado. 
