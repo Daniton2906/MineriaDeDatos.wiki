@@ -1,12 +1,12 @@
 ![](https://d2ygrtdi28m8fp.cloudfront.net/corporateAssets/Netflix_Logo_DigitalVideo_0701.jpg)
-### Introducción:
+## Introducción
 
 Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día son más las personas que cuentan con un servicio de este tipo, y con el basto catálogo que tienden a ofrecer, surge la seria duda de qué película podría ser del gusto del usuario. Considerando que una persona cuenta con una serie de preferencias, el sitio web le permite estar constantemente calificando los filmes que la plataforma ofrece, teniendo un sistema (hasta hace poco) de cinco estrelllas, siendo estas un medidor de qué tanto le gustó al usuario dicho filme.
 
 Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
 
 
-### Temática o problemática central y describir cómo se abordará inicialmente:
+## Temática o problemática central (y cómo se abordará inicialmente)
 
 El proyecto se enfocará en el catálogo de filmes que la platatorma de straming Netflix ofrece, y junto a ello con el historial de calificaciones que cada usuario le ha dado a las películas que ha visto considerando además la fecha en que se hizo. Con esto se buscará predecir cómo es que una persona calificará un filme dada una serie de evaluaciones que realizó.
 
@@ -32,8 +32,8 @@ Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a 
 
 Este algoritmo sige la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llege a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
 
-### Descripción de los datos:
-Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (para mas detalles acerca del premio ver http://www.netflixprize.com)
+## Descripción de los datos:
+Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (para mas detalles acerca del premio ver http://www.netflixprize.com).
 La información entregada consiste en más de 100 millones de evaluaciones (ratings) de cerca de 480 mil usuarios de Netflix escogidos de manera aleatoria y anónima sobre más de 17 mil películas.
 Los ratings son asignados mediante estrellas, que son enteros desde el 1 hasta el 5. Los usuarios son caracterizados por una ID única. Junto con esto, se entrega la fecha en que el usuario hizo tal evaluación, fecha que puede estar entre Octubre de 2004 y Diciembre de 2005. Las películas están caracterizadas por un ID único, el nombre de la película y el año de lanzamiento.
 Las evaluaciones están clasificadas por película, es decir, cada película tiene agrupada todas las evaluaciones que ha recibido. Entonces, la forma en que los datos es la siguiente:
@@ -44,11 +44,9 @@ Según lo que se puede apreciar en la figura, la primera línea corresponde a un
 
 ![Ejemplo datos](http://gdurl.com/BmBP)
 
-![Evaluaciones por película](http://gdurl.com/kyH8)
-
 La información entregada está dividida en cuatro archivos de texto con un peso 500 MB cada uno.
 
-### Exploración de los datos:
+## Exploración de los datos:
 Dada la explicación anterior sobre el formato de los datos, ahora se va a explicar la forma en que se manejaron para su posterior exploración.
 Mediante el uso de herramientas de Python, primero se decidió separar cada película con sus evaluaciones en un archivo de texto propio. El siguiente código muestra como se hizo este proceso:
 ```python
@@ -73,8 +71,74 @@ def separate_movies(filename):
             fd.write(line)
     return contador
 ```
+Esto se hacía para cada uno de los archivos de texto que contenía toda la información. Notar que a la función se le entrega un string filename, que sería el nombre de los archivos a leer.
+El motivo de separar la información por películas es que después se iba a poder hacer una reducción menos tediosa de la información, dado que el procesamiento continuo de tal cantidad de datos podría generar retrasos innecesarios.
+Después del procesamiento de los datos, se hicieron distintas separaciones de la información tales como:
 
-### Experimento
+### Cantidad de evaluaciones recibidas por película
+Este análisis tenía por objetivo encontrar si había alguna diferencia significativa en la cantidad de evaluaciones recibidas por cada película. En primer lugar se notó que las 1000 películas menos evaluadas tenían menos de 100 evaluaciones (el mínimo es 3 evaluaciones recibidas), esta información está representada por la siguiente figura:
+
+![Películas menos evaluadas](http://gdurl.com/CqCg)
+
+Lo que podríamos considerar como un dato relevante dado que al otro extremo existen películas con más de 25.000 evaluaciones (en particular hay películas con más de 200.000 evaluaciones), en particular las 1000 películas más evaluadas están visualizadas en el siguiente histograma:
+
+![Películas más evaluadas](http://gdurl.com/9lLt)
+
+Esto nos muestra una gran dispersión de datos, por lo que podría ser necesario descartar un grupo de películas o separar el análisis para distintos grupos de películas, diferenciados por la cantidad de evaluaciones que poseen. La última figura muestra una mirada global sobre la cantidad de evaluaciones recibidas por todas las películas, donde se nota una mayor concentración de películas con menos de 25.000 evaluaciones recibidas:
+
+![Evaluaciones por película](http://gdurl.com/kyH8)
+
+### Cantidad de evaluaciones hechas por usuario
+
+Había que revisar que tipo de usuarios se tienen acorde al número de evaluaciones que han hecho, para esto fue necesario hacer un procesamiento de los archivos obtenidos antes de manera que ahora se clasificaran las evaluaciones según el usuario que las hizo, el siguiente código muestra el procesamiento hecho en Python:
+```python
+# make_customer_file: str dict int -> None
+# Crear archivo con la cantidad de evaluaciones que hizo cada cliente
+def make_customer_file(filename, d, max_id=17770):
+    print("Leyendo archivos movie")
+    m = Printer(max_id)
+    new_filename = d['output_name'] + ".csv"
+    fd = open(new_filename, "w")
+    fd.write("customerid," + d['column_name'] + "\n")
+
+    customer_array = MyArrayList()
+    for i in range(1, max_id + 1):
+        m.update()
+        with open(filename + str(i) + ".txt") as infile:
+            for line in infile:
+                if ':' in line:
+                    continue
+                else:
+                    customer_array.insert(line[:-1].split(","))
+
+    m.close()
+    print("Creando archivo "+new_filename)
+    m.reset(customer_array.get_length())
+
+    compare = d['compare']
+    customer_array.sort(compare)
+    for i in range(0, customer_array.get_length()):
+        m.update()
+        fd.write(customer_array.toLine(i))
+
+    m.close()
+    fd.close()
+    return customer_array.get_length() + 1
+
+```
+
+Luego, se entro a revisar cual es el espectro de usuarios que no son muy participativos a la hora de evaluar películas, donde se noto un número no menor con una muy baja cantidad de evaluaciones comparado al total de películas. Cerca de 10.000 usuarios no han hecho más de 50 evaluaciones, teniendo hasta usuarios que solo han hecho una evaluación. Esto se ve ilustrado en la siguiente figura:
+
+![Menos Evaluaciones hechas](http://gdurl.com/zlYu)
+
+A la hora de decidir si esa información es indispensable o no, hay que pensar que el objetivo de este proyecto es predecir ratings de un usuario basandose tanto en las evaluaciones de este usuario, como las hechas por otros usuarios. En esto último es en donde se planta la interrogativa de que quizás eliminar evaluaciones de un usuario podría perjudicar la predicción para otros usuarios con más evaluaciones. La siguiente figura muestra una mirada más global de la cantidad de evaluaciones hechas por todos los usuarios:
+
+![Evaluaciones hechas todos](http://gdurl.com/LtBT)
+
+La mayoría se concentra en alrededor de 1000 evaluaciones hechas, pero también existe una cantidad no menor de usuarios con alrededor de 5000 evaluaciones hechas, se espera poder trabajar mejor con los usuarios entre estas cantidades de evaluaciones.
+Como dato curioso, si bien no sale ilustrado en la figura anterior, el usuario más activo había evaluado casi todas las 17.700 películas. Usuarios con alta cantidad de evaluaciones pueden servir para corrobar la efectividad del predictor (se predice sobre películas que estos usuarios ya evaluaron).
+
+## Experimento
 
 Se decidió usar la técnica de factorización matricial para poder analizar los objetivos planteados en el punto anterior ya que de esta manera podemos obtener factores de latencia para relacionar películas con usuarios y así poder analizar que tan acertado es cada método.
 Se pueden usar varios métodos, en particular nosotros probamos el método SVD que consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen 
@@ -84,7 +148,7 @@ para poder calcular la posible valoración que la persona u le hará a la pelíc
 Por problemas el importar librerías no se pudo realizar la prueba con el algoritmo antes descrito, por o que aun no se puede analizar la eficacia del este método
 
 
-### Retroalimentación del Hito 1:
+## Retroalimentación del Hito 1:
 
 Posterior a la entrega del primer hito, se organizó una reunión con la profesora Bárbara Poblete en la que se aconsejaron una serie de métodos y formas de realizar el proyecto. En particular se intentó implementar la factorización matricial dado que en python hay una serie de librerías que apoyan esta metodología y que podían permitir lograr el objetivo del proyecto. Además se aconsejó el usar la librería pyreclab, la cual sirve para hacer problemas muy parecidos al que se tenía planteado. 
 
