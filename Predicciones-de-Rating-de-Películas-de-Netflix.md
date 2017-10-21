@@ -5,26 +5,6 @@ Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día 
 
 Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
 
-### Descripción de los datos:
-
-Este datatset fue construido para una competición que organizó Netflix llamada Netflix Prize, la cual consistía en que cada equipo creara algoritmos que predijeran los raitings de las películas. Para mas detalles acerca del premio ver http://www.netflixprize.com
-Este dataset contiene mas de 100 millones de raitings de 480 mil usuarios de Netflix escogidos de manera aleatoria y
-anónima  de mas de 17  mil películas.
-Los datos fueron recolectados entre Octubre de 1998 y Diciembre de 2005. Los raitings son asignados mediante estrellas,
-que son enteros desde el 1 hasta el 5. Para proteger la privacidad de los usuarios, sus nombres fueron reemplazados por
-id generados de manera aleatoria. La fecha de cada raiting, el título y el año de lanzamiento de cada película también
-fueron provistos.
-
-### Exploración de los datos:
-
-Este dataset contiene 6 tablas, de las cuales combined_data_x contiene informacion de las peliculas y su valoración. Esta
-se distribuye de la siguiente manera, la primera línea corresponde al id de una película seguido de una columna. Cada
-línea que le sigue contiene el raiting que un usuario le dio y la fecha en el siguiente formato:
-CostumerID, Rating, Date.
-Esto se puede apreciar en la siguiente imagen:
-![](http://i44.photobucket.com/albums/f18/alv17/foto_zpsq1znx2hy.png)
-
-El id de la película es 1 mientras que por ejemplo en primer usuario 1488844 votó 3 estrellas el 6 de Septiembre de 2005
 
 ### Temática o problemática central y describir cómo se abordará inicialmente:
 
@@ -52,7 +32,47 @@ Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a 
 
 Este algoritmo sige la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llege a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
 
+### Descripción de los datos:
+Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (para mas detalles acerca del premio ver http://www.netflixprize.com)
+La información entregada consiste en más de 100 millones de evaluaciones (ratings) de cerca de 480 mil usuarios de Netflix escogidos de manera aleatoria y anónima sobre más de 17 mil películas.
+Los ratings son asignados mediante estrellas, que son enteros desde el 1 hasta el 5. Los usuarios son caracterizados por una ID única. Junto con esto, se entrega la fecha en que el usuario hizo tal evaluación, fecha que puede estar entre Octubre de 2004 y Diciembre de 2005. Las películas están caracterizadas por un ID único, el nombre de la película y el año de lanzamiento.
+Las evaluaciones están clasificadas por película, es decir, cada película tiene agrupada todas las evaluaciones que ha recibido. Entonces, la forma en que los datos es la siguiente:
+
+![Formato datos](http://gdurl.com/KXOe)
+
+Según lo que se puede apreciar en la figura, la primera línea corresponde a un ID de una película. Luego, las siguientes líneas que anteceden a la siguiente ID de película, son las evaluaciones que esa película recibió, donde el primer valor es la ID de un usuario, el siguiente el puntaje que le dio y finalmente la fecha en que fue realizada. Finalmente, se muestra un extracto de los datos que se manejan:
+
+![Ejemplo datos](http://gdurl.com/BmBP)
+
 ![Evaluaciones por película](http://gdurl.com/kyH8)
+
+La información entregada está dividida en cuatro archivos de texto con un peso 500 MB cada uno.
+
+### Exploración de los datos:
+Dada la explicación anterior sobre el formato de los datos, ahora se va a explicar la forma en que se manejaron para su posterior exploración.
+Mediante el uso de herramientas de Python, primero se decidió separar cada película con sus evaluaciones en un archivo de texto propio. El siguiente código muestra como se hizo este proceso:
+```python
+# separate_movies: str -> int
+# lee un archivo tipo "combined_data" para separar cada
+# pelicula en diferentes archivos con todos sus ratings
+# Retorna la cantidad de archivos creados
+def separate_movies(filename):
+    global fd, contador
+    contador += 1
+    first_movie = True
+    with open(filename) as infile:
+        for line in infile:
+            if ':' in line:
+                if not first_movie:
+                    contador += 1
+                    fd.close()
+                else:
+                    first_movie = False
+                fd = open(temp_name + str(contador) + ".txt", "w")
+                # print "crear archivo para movie",contador
+            fd.write(line)
+    return contador
+```
 
 ### Retroalimentación del Hito 1:
 
