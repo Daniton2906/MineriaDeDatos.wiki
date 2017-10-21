@@ -161,6 +161,13 @@ para poder calcular la posible valoración que la persona u le hará a la pelíc
 Por problemas el importar librerías no se pudo realizar la prueba con el algoritmo antes descrito, por o que aun no se puede analizar la eficacia del este método
 
 
+### Planificación futura
+
+Se intentara seguir con la idea inicial ya que los resultados que se pueden obtener son interesantes de analizar.
+Se probará con varios algoritmos de predicción para luego estudiar el porcentaje de acierto de cada uno y poder encontrar el mejor para las características del dataset.
+También analizar los resultados obtenidos con los algoritmos para una porción del dataset muy dispersos y otros muy concentrados.
+
+
 ## Retroalimentación del Hito 1:
 
 Posterior a la entrega del primer hito, se organizó una reunión con la profesora Bárbara Poblete en la que se aconsejaron una serie de métodos y formas de realizar el proyecto. En particular se intentó implementar la factorización matricial dado que en python hay una serie de librerías que apoyan esta metodología y que podían permitir lograr el objetivo del proyecto. Además se aconsejó el usar la librería pyreclab, la cual sirve para hacer problemas muy parecidos al que se tenía planteado. 
