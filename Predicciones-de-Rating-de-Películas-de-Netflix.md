@@ -159,6 +159,7 @@ Finalmente, el trabajo final realizado para este proyecto se puede separar en tr
 Este experimento era un primer acercamiento en métodos para predecir ranking. Se eligió usar dos métodos diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
 
 **Filtrado colaborativo basado en usuarios (100 predicciones).**
+
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
 | 805353  | 0,804298413 | 1,048023389 | 40 |
@@ -169,6 +170,7 @@ Este experimento era un primer acercamiento en métodos para predecir ranking. S
 | **Promedio**  | 0,808881718 | 1,020493513 | 38,4 |
 
 **Filtrado colaborativo basado en películas (100 predicciones).**
+
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
 | 805353  | 0,762449933 | 0,974009079 | 39 |
@@ -179,6 +181,7 @@ Este experimento era un primer acercamiento en métodos para predecir ranking. S
 | **Promedio**  | 0,735240887 | 0,931754817 | 40,6 |
 
 **Factorización matricial (100 predicciones).**
+
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
 | 805353  | 0,781172152 | 0,966798916 | 34 |
@@ -189,6 +192,7 @@ Este experimento era un primer acercamiento en métodos para predecir ranking. S
 | **Promedio**  | 0,744080931 | 0,934349527 | 37,8 |
 
 **Filtrado colaborativo basado en películas (10.000 predicciones).**
+
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
 | 491012  | 0,695288123 | 0,89404083 | 26 |
@@ -196,6 +200,7 @@ Este experimento era un primer acercamiento en métodos para predecir ranking. S
 | **Promedio**  | 0,710436209 | 0,912328055 | 30,5 |
 
 **Factorización matricial (10.000 predicciones).**
+
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
 | 491012  | 0,683307237 | 0,871439683 | 30 |
