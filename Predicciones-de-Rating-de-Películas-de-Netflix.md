@@ -153,10 +153,54 @@ Era necesario corrobar como es la distribucion de los rating recibidos para cada
 El uso del promedio como medio para verificar lo explicado anteriormente podría no ser la mejor manera (algunas películas con pocas evaluaciones podrían tener promedios más sesgados), pero de todas formas permite un buen acercamiento para concluir que existe una distribución más o menos cómoda donde el recomendador pueda funcionar.
 
 ## Experimentos
-Finalmente, el trabajo final realizado para este proyecto se puede separar en tres experimentos principales: el primero fue un primer acercamiento a sistemas recomendadores, el segundo era lo que se intentó hacer para el hito 2 y el último se realizó basado en la última materia vista del curso.
+Finalmente, el trabajo final realizado para este proyecto se puede separar en tres experimentos.
 
 ### Experimento 1
-Este experimento era un primer acercamiento en métodos para predecir ranking
+Este experimento era un primer acercamiento en métodos para predecir ranking. Se eligió usar dos métodos diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
+
+**Filtrado colaborativo basado en usuarios (100 predicciones).**
+| Evaluaciones  | MAE | RMSE  | Accuracy |
+| ------------- | ------------- | ------------- | ------------- |
+| 805353  | 0,804298413 | 1,048023389 | 40 |
+| 491012  | 0,871480615 | 1,057021432 | 30 |
+| 391070  | 0,731837966 | 0,886049041 | 41 |
+| 329538  | 0,8451324 | 1,09982476 | 41 |
+| 285781  | 0,791659197 | 1,011548942 | 40 |
+| **Promedio**  | 0,808881718 | 1,020493513 | 38,4 |
+
+**Filtrado colaborativo basado en películas (100 predicciones).**
+| Evaluaciones  | MAE | RMSE  | Accuracy |
+| ------------- | ------------- | ------------- | ------------- |
+| 805353  | 0,762449933 | 0,974009079 | 39 |
+| 491012  | 0,755019002 | 0,945265487 | 38 |
+| 391070  | 0,682922909 | 0,846693579 | 40 |
+| 329538  | 0,753670874 | 0,935523169 | 41 |
+| 285781  | 0,722141719 | 0,957282769 | 45 |
+| **Promedio**  | 0,735240887 | 0,931754817 | 40,6 |
+
+**Factorización matricial (100 predicciones).**
+| Evaluaciones  | MAE | RMSE  | Accuracy |
+| ------------- | ------------- | ------------- | ------------- |
+| 805353  | 0,781172152 | 0,966798916 | 34 |
+| 491012  | 0,765170979 | 0,958604284 | 37 |
+| 391070  | 0,70376835 | 0,854970125 | 38 |
+| 329538  | 0,750886303 | 0,95848842 | 39 |
+| 285781  | 0,719406873 | 0,93288589 | 41 |
+| **Promedio**  | 0,744080931 | 0,934349527 | 37,8 |
+
+**Filtrado colaborativo basado en películas (10.000 predicciones).**
+| Evaluaciones  | MAE | RMSE  | Accuracy |
+| ------------- | ------------- | ------------- | ------------- |
+| 491012  | 0,695288123 | 0,89404083 | 26 |
+| 285781  | 0,725584294 | 0,93061528 | 35 |
+| **Promedio**  | 0,710436209 | 0,912328055 | 30,5 |
+
+**Factorización matricial (10.000 predicciones).**
+| Evaluaciones  | MAE | RMSE  | Accuracy |
+| ------------- | ------------- | ------------- | ------------- |
+| 491012  | 0,683307237 | 0,871439683 | 30 |
+| 285781  | 0,715318394 | 0,906832823 | 37 |
+| **Promedio**  | 0,699312815 | 0,889136253 | 33,5 |
 
 ### Experimento 2
 
