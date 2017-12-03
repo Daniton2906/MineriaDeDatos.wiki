@@ -151,7 +151,14 @@ Era necesario corrobar como es la distribucion de los rating recibidos para cada
 ![Promedio evaluaciones](http://gdurl.com/MDTq)
 
 El uso del promedio como medio para verificar lo explicado anteriormente podría no ser la mejor manera (algunas películas con pocas evaluaciones podrían tener promedios más sesgados), pero de todas formas permite un buen acercamiento para concluir que existe una distribución más o menos cómoda donde el recomendador pueda funcionar.
-## Experimento
+
+## Experimentos
+Finalmente, el trabajo final realizado para este proyecto se puede separar en tres experimentos principales: el primero fue un primer acercamiento a sistemas recomendadores, el segundo era lo que se intentó hacer para el hito 2 y el último se realizó basado en la última materia vista del curso.
+
+### Experimento 1
+Este experimento era un primer acercamiento en métodos para predecir ranking
+
+### Experimento 2
 
 Se decidió usar la técnica de factorización matricial para poder analizar los objetivos planteados en el punto anterior ya que de esta manera podemos obtener factores de latencia para relacionar películas con usuarios y así poder analizar que tan acertado es cada método.
 Se pueden usar varios métodos, en particular nosotros probamos el método SVD que consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen:
@@ -161,6 +168,7 @@ para poder calcular la posible valoración que la persona u le hará a la pelíc
 
 Por problemas el importar librerías no se pudo realizar la prueba con el algoritmo antes descrito, por o que aun no se puede analizar la eficacia del este método
 
+### Experimento 3
 
 ### Planificación futura
 
