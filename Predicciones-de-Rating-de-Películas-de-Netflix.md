@@ -36,9 +36,7 @@ Dada la descripción del tema que motivo nuestro proyecto, la hipótesis a compr
 
 _"Se puede saber cómo una persona evaluará una película antes que esta la vea a partir de como otros la evaluaron y como esa persona ha evaluado otras películas"_.
 
-# Objetivos
-
-Para el desarrollo del proyecto, se propusieron los siguientes objetivos:
+Entonces, para el desarrollo del proyecto se propusieron los siguientes objetivos:
 
 - Probar distintos métodos para predecir evaluaciones. 
 - Medir efectividad usando métricas apropiadas. 
