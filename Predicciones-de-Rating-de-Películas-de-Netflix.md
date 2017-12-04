@@ -173,7 +173,7 @@ La librería *pyreclab* ya tenía implementado un algoritmo que se basa principa
 
 La principales desventajas de usar SVD radican en la complejidad O(m2n) del algoritmo y que presenta problemas con matrices poco densas, lo que necesita un pre-llenado hecho de manera manual.
 
-**Manejo de datos para experimento 1**
+### Manejo de datos para experimento 1
 
 Dada la gran cantidad de datos usados, se decidió usar una porción reducida para reducir los tiempos de ejecución de los algoritmos. Para probar rendimientos se decidió variar con la cantidad de evaluaciones que se tienen para la misma cantidad de usuarios y películas. En particular, se decidió separar en grupos disjuntos de 10.000 usuarios, pero usando las mismas 1.000 películas (seleccionadas al azar). Usando datos conseguidos del procesamiento de datos hechos anteriormente, se separó 5 conjuntos de usuarios con distinta cantidad de evaluaciones hechas:
 
@@ -224,7 +224,7 @@ Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se 
 | 285781  | 0,719406873 | 0,93288589 | 41 |
 | **Promedio**  | 0,744080931 | 0,934349527 | 37,8 |
 
-**Primer análisis**
+### Primer análisis
 
 Después de un primer acercamiento, se notó que el IB-CF presenta un mejor desempeño, tanto en una menor cantidad de error como de precisión entregada (40,6%). Luego está el UC-CF (38,4%) y finalmente SVD (37,8%). Sin embargo, para estos últimos dos, UC-CF presenta errores más grandes que los entregados por SVD. 
 
@@ -246,7 +246,7 @@ Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD
 | 285781  | 0,715318394 | 0,906832823 | 37 |
 | **Promedio**  | 0,699312815 | 0,889136253 | 33,5 |
 
-**Análisis final**
+### Análisis final
 
 Si bien vemos que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, vemos que el desempeño en precisión de IB-CF bajo en mayor cantidad que SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
 
@@ -276,6 +276,8 @@ Para el hito 2, lo único rescatable fue la sugerencia de usar el método Factor
 # Bibliografía
 
 Los siguientes enlaces fueron visitados tanto para uso de librerías como para información sobre las técnicas/métodos usados en este proyecto:
+* [Datos usados](https://www.kaggle.com/netflix-inc/netflix-prize-data)
+* [Sobre el Netflix Prize](https://en.wikipedia.org/wiki/Netflix_Prize)
 * [Factorizacion matricial](http://gresysrec.blogspot.cl/2017/10/factorizacion-matricial-para-recsys.html)
 * [Filtrado colaborativo](https://en.wikipedia.org/wiki/Collaborative_filtering)
 * [Librería Pyreclab](https://github.com/gasevi/pyreclab)
