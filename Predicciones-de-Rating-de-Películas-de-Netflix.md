@@ -272,3 +272,11 @@ Respecto a los comentarios de los compañeros, en general había una recepción 
 Por otro lado, la falta de exploración y resultados, por esto, gran parte del hito se dedicó a intentar implementar las distintas librerías y metodologías disponibles para así tener algún resultado y saber si el camino estaba bien enfocado. Lamentablemente no se tuvo tanto éxito como se hubiera deseado en este aspecto dadas las problemáticas presentadas por las mismas librerías. Asimismo, se recomendó revisar trabajos previos sobre el mismo tema, lo que llevó a que consideráramos fuértemente la ya mencionada librería pyreclab, dado su parecido con el trabajo que se estaba desarrollando.
 
 Para el hito 2, lo único rescatable fue la sugerencia de usar el método Factorization Machine sugerido por uno de los compañeros del curso. Además, se retomó la sugerencia de usar reglas de asociación para probar que resultados interesantes podrían salir.
+
+## Bibliografía
+
+Los siguientes enlaces fueron visitados tanto para uso de librerías como para información sobre las técnicas/métodos usados en este proyecto:
+* [Factorizacion matricial](http://gresysrec.blogspot.cl/2017/10/factorizacion-matricial-para-recsys.html)
+* [Filtrado colaborativo](https://en.wikipedia.org/wiki/Collaborative_filtering)
+* [Librería Pyreclab](https://github.com/gasevi/pyreclab)
+* [Librería Lightfm](https://github.com/lyst/lightfm)
