@@ -158,7 +158,7 @@ Finalmente, el trabajo final realizado para este proyecto se puede separar en tr
 ### Experimento 1
 Este experimento era un primer acercamiento en métodos para predecir ranking. Se eligió usar dos métodos diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
 
-El **filtrado colaborativo** para sistemas recomendadores se basa en encontrar patrones similares en el comportamiento de ciertos usuarios, donde el enfoque puede ser basado en usuarios o en películas (o items). Para el caso basado en usuarios: "si cierto grupo de usuarios evaluaron A, B y C de cierto modo, otro usuario que evaluo A y B se manera similar, tenderá a evaluar C de la misma forma que los otros usuarios". Por otro lado, para el caso basado en items: "usuarios que evaluan película X de cierto modo, evaluan Y de un modo determinado"
+El **filtrado colaborativo** para sistemas recomendadores se basa en encontrar patrones similares en el comportamiento de ciertos usuarios, donde el enfoque puede ser basado en usuarios o en películas (o items). Para el caso basado en usuarios (UC-CF): "si cierto grupo de usuarios evaluaron A, B y C de cierto modo, otro usuario que evaluo A y B se manera similar, tenderá a evaluar C de la misma forma que los otros usuarios". Por otro lado, para el caso basado en items (IB-CF): "usuarios que evaluan película X de cierto modo, evaluan Y de un modo determinado". La siguiente imagen ilustra lo explicado recién.
 
 ![](http://gdurl.com/Lb_h)
 
@@ -186,6 +186,8 @@ Dada la gran cantidad de datos usados, se decidió usar una porción reducida pa
 | *data5* | 285781  |
 
 Donde *data1* posee los 10.000 usuarios con más evaluaciones hechas, y los otros dataset se les va asignando los siguientes 10.000 usuarios ordenados en evaluaciones hechas. Notar que la cantidad de evaluaciones posibles para una matriz de 10.000x1.000 es de un total de 10.000.000.
+
+Las métricas usadas para la validación del experimento son el _Mean Absolute Error_ (mae), el _Root Mean Squared Error_ (rmse) y la precisión (accuracy). Los dos primeros entregan una medida para el error cometido considerando todas las predicción, donde la diferencia radica en que el rmse "castiga" más por errores grandes. Por otro lado, la forma de medir la precisión fue comparando el rating truncado que entrega el algoritmo, con el rating que de verdad fue entregado.
 
 Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se presenta a continuación los resultados obtenidos para cada método usado, donde se decide probar la efectividad sacando del dataset 100 evaluaciones hechas (elegidas al azar), para ver que tan bien se predicen.
 
@@ -224,6 +226,9 @@ Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se 
 
 **Primer análisis**
 
+Después de un primer acercamiento, se notó que el IB-CF presenta un mejor desempeño, tanto en una menor cantidad de error como de precisión entregada (40,6%). Luego está el UC-CF (38,4%) y finalmente SVD (37,8%). Sin embargo, para estos últimos dos, UC-CF presenta errores más grandes que los entregados por SVD. 
+
+Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD, aumentando la cantidad de predicciones a 10.000, lo que implica que se tienen menos datos para entrenamiento del modelo. Los resultado obtenidos son los siguientes:
 
 **Filtrado colaborativo basado en películas (10.000 predicciones).**
 
@@ -243,6 +248,7 @@ Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se 
 
 **Análisis final**
 
+Si bien vemos que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, vemos que el desempeño en precisión de IB-CF bajo en mayor cantidad que SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
 
 ### Experimento 2
 
