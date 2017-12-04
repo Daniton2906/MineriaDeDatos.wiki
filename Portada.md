@@ -7,6 +7,8 @@ Integrantes:
 - Cristobal Sepulveda
 - Alvaro Yañez
 
-Profesora: Barbara Poblete
-Curso: Introducción a la minería de datos
-Fecha: 5 de diciembre de 2017
+**Profesora:** Barbara Poblete
+
+**Curso:** Introducción a la minería de datos
+
+**Fecha:** 5 de diciembre de 2017
