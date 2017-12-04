@@ -153,12 +153,13 @@ Era necesario corrobar como es la distribucion de los rating recibidos para cada
 El uso del promedio como medio para verificar lo explicado anteriormente podría no ser la mejor manera (algunas películas con pocas evaluaciones podrían tener promedios más sesgados), pero de todas formas permite un buen acercamiento para concluir que existe una distribución más o menos cómoda donde el recomendador pueda funcionar.
 
 # Experimentos
-Finalmente, el trabajo final realizado para este proyecto se puede separar en tres experimentos.
+
+El trabajo realizado se puede separar en tres experimentos, donde se prueban distintas técnicas basados tanto en sistemas recomendadores como en técnicas vistas durante el curso.
 
 ## Experimento 1
-Este experimento era un primer acercamiento en métodos para predecir ranking. Se eligió usar dos métodos diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
+Este experimento fue un primer acercamiento en métodos para predecir ranking. Se eligió usar dos técnicas diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
 
-El **filtrado colaborativo** para sistemas recomendadores se basa en encontrar patrones similares en el comportamiento de ciertos usuarios, donde el enfoque puede ser basado en usuarios o en películas (o items). Para el caso basado en usuarios (UC-CF): "si cierto grupo de usuarios evaluaron A, B y C de cierto modo, otro usuario que evaluo A y B se manera similar, tenderá a evaluar C de la misma forma que los otros usuarios". Por otro lado, para el caso basado en items (IB-CF): "usuarios que evaluan película X de cierto modo, evaluan Y de un modo determinado". La siguiente imagen ilustra lo explicado recién.
+El **filtrado colaborativo** para sistemas recomendadores se basa en encontrar patrones similares en el comportamiento de ciertos usuarios, donde el enfoque puede ser basado en usuarios o en películas (items). Para el caso basado en usuarios (UC-CF): "si cierto grupo de usuarios evaluaron A, B y C de cierto modo, otro usuario que evaluo A y B se manera similar, dicho usuario debería evaluar C de la misma forma que los otros usuarios". Por otro lado, para el caso basado en items (IB-CF): "usuarios que evaluan película A de cierto modo, evaluan C de un modo determinado". La siguiente imagen ilustra lo explicado recién.
 
 ![](http://gdurl.com/Lb_h)
 
@@ -166,8 +167,7 @@ Es necesario establecer una forma de cuantificar la similitud entre dos elemento
 
 El uso de filtrado colaborativo puede presentar problemas con escasez de datos, escabilidad o de grey sheep (usuarios con opiniones poco comunes que no son beneficiados del filtrado).
 
-Luego, se decidió usar la técnica de **factorización matricial**, que consta de obtener factores de latencia para relacionar películas con usuario.
-La librería *pyreclab* ya tenía implementado un algoritmo que se basa principalmente en usar la técnica de *Singular Value Descomposition* (SVD). Tal método consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen:
+Luego, se decidió usar la técnica de **factorización matricial**, que consta de obtener factores de latencia para relacionar películas con usuarios. La librería *pyreclab* ya tenía implementado un algoritmo que se basa principalmente en usar la técnica de *Singular Value Descomposition* (SVD). Tal método consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen:
 
 ![](http://gdurl.com/MivP)
 
@@ -175,7 +175,7 @@ La principales desventajas de usar SVD radican en la complejidad O(m2n) del algo
 
 ### Manejo de datos para experimento 1
 
-Dada la gran cantidad de datos usados, se decidió usar una porción reducida para reducir los tiempos de ejecución de los algoritmos. Para probar rendimientos se decidió variar con la cantidad de evaluaciones que se tienen para la misma cantidad de usuarios y películas. En particular, se decidió separar en grupos disjuntos de 10.000 usuarios, pero usando las mismas 1.000 películas (seleccionadas al azar). Usando datos conseguidos del procesamiento de datos hechos anteriormente, se separó 5 conjuntos de usuarios con distinta cantidad de evaluaciones hechas:
+Dada la gran cantidad de datos usados, se decidió usar una porción acotada para reducir los tiempos de ejecución de los algoritmos. Para probar rendimientos se decidió variar con la cantidad de evaluaciones que se tienen para la misma cantidad de usuarios y películas. En particular, se decidió separar en grupos disjuntos de 10.000 usuarios, pero usando las mismas 1.000 películas (seleccionadas al azar). Usando datos conseguidos del procesamiento de datos hechos anteriormente, se separó en 5 conjuntos de usuarios con distinta cantidad de evaluaciones hechas:
 
 | Dataset | Cantidad de evaluaciones |
 | ------------- | ------------- |
@@ -185,13 +185,14 @@ Dada la gran cantidad de datos usados, se decidió usar una porción reducida pa
 | *data4* | 329538  |
 | *data5* | 285781  |
 
-Donde *data1* posee los 10.000 usuarios con más evaluaciones hechas, y los otros dataset se les va asignando los siguientes 10.000 usuarios ordenados en evaluaciones hechas. Notar que la cantidad de evaluaciones posibles para una matriz de 10.000x1.000 es de un total de 10.000.000.
+Donde *data1* posee los 10.000 usuarios con más evaluaciones hechas, y los otros dataset se les va asignando los siguientes 10.000 usuarios ordenados (descendentemente) en evaluaciones hechas. Notar que la cantidad de evaluaciones 
+posibles para las cantidad elegidas es de un total de 10.000.000 evaluaciones.
 
-Las métricas usadas para la validación del experimento son el _Mean Absolute Error_ (mae), el _Root Mean Squared Error_ (rmse) y la precisión (accuracy). Los dos primeros entregan una medida para el error cometido considerando todas las predicción, donde la diferencia radica en que el rmse "castiga" más por errores grandes. Por otro lado, la forma de medir la precisión fue comparando el rating truncado que entrega el algoritmo, con el rating que de verdad fue entregado.
+Las métricas usadas para la validación del experimento son el _Mean Absolute Error_ (mae), el _Root Mean Squared Error_ (rmse) y la precisión (accuracy). Los dos primeros entregan una medida para el error cometido considerando todas las predicción, donde la diferencia radica en que el _rmse_ "castiga" más por errores grandes. Por otro lado, la forma de medir la precisión fue comparando el rating truncado que entrega el algoritmo, con el rating que de verdad fue entregado.
 
-Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se presenta a continuación los resultados obtenidos para cada método usado, donde se decide probar la efectividad sacando del dataset 100 evaluaciones hechas (elegidas al azar), para ver que tan bien se predicen.
+Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se presentan los resultados obtenidos para cada método usado, donde se decide probar la efectividad sacando del set de entrenanmiento 100 evaluaciones hechas (elegidas al azar), para ver como se predicen.
 
-**Filtrado colaborativo basado en usuarios (100 predicciones).**
+**Filtrado colaborativo basado en usuarios (UC-CF, 100 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
@@ -202,7 +203,7 @@ Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se 
 | 285781  | 0,791659197 | 1,011548942 | 40 |
 | **Promedio**  | 0,808881718 | 1,020493513 | 38,4 |
 
-**Filtrado colaborativo basado en películas (100 predicciones).**
+**Filtrado colaborativo basado en películas (IB-CF, 100 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
@@ -213,7 +214,7 @@ Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se 
 | 285781  | 0,722141719 | 0,957282769 | 45 |
 | **Promedio**  | 0,735240887 | 0,931754817 | 40,6 |
 
-**Factorización matricial (100 predicciones).**
+**Factorización matricial (SVD, 100 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
@@ -228,9 +229,9 @@ Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se 
 
 Después de un primer acercamiento, se notó que el IB-CF presenta un mejor desempeño, tanto en una menor cantidad de error como de precisión entregada (40,6%). Luego está el UC-CF (38,4%) y finalmente SVD (37,8%). Sin embargo, para estos últimos dos, UC-CF presenta errores más grandes que los entregados por SVD. 
 
-Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD, aumentando la cantidad de predicciones a 10.000, lo que implica que se tienen menos datos para entrenamiento del modelo. Los resultado obtenidos son los siguientes:
+Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD, aumentando la cantidad de predicciones a 10.000, lo que implica que se tienen menos datos para entrenamiento del modelo. Los resultados obtenidos son los siguientes:
 
-**Filtrado colaborativo basado en películas (10.000 predicciones).**
+**Filtrado colaborativo basado en películas (IB-CF, 10.000 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
@@ -238,7 +239,7 @@ Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD
 | 285781  | 0,725584294 | 0,93061528 | 35 |
 | **Promedio**  | 0,710436209 | 0,912328055 | 30,5 |
 
-**Factorización matricial (10.000 predicciones).**
+**Factorización matricial (SVD, 10.000 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
 | ------------- | ------------- | ------------- | ------------- |
@@ -248,7 +249,7 @@ Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD
 
 ### Análisis final
 
-Si bien vemos que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, vemos que el desempeño en precisión de IB-CF bajo en mayor cantidad que SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
+Si bien podemos ver que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, vemos que el desempeño en precisión de IB-CF bajo en mayor cantidad que el de SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
 
 ## Experimento 2
 
@@ -271,7 +272,7 @@ Respecto a los comentarios de los compañeros, en general había una recepción 
 
 Por otro lado, la falta de exploración y resultados, por esto, gran parte del hito se dedicó a intentar implementar las distintas librerías y metodologías disponibles para así tener algún resultado y saber si el camino estaba bien enfocado. Lamentablemente no se tuvo tanto éxito como se hubiera deseado en este aspecto dadas las problemáticas presentadas por las mismas librerías. Asimismo, se recomendó revisar trabajos previos sobre el mismo tema, lo que llevó a que consideráramos fuértemente la ya mencionada librería pyreclab, dado su parecido con el trabajo que se estaba desarrollando.
 
-Para el hito 2, lo único rescatable fue la sugerencia de usar el método Factorization Machine sugerido por uno de los compañeros del curso. Además, se retomó la sugerencia de usar reglas de asociación para probar que resultados interesantes podrían salir.
+Para el hito 2, lo único rescatable fue la sugerencia de usar el método _Factorization Machine_ sugerido por uno de los compañeros del curso. Además, se retomó la sugerencia de usar reglas de asociación para probar que resultados interesantes podrían salir.
 
 # Bibliografía
 
