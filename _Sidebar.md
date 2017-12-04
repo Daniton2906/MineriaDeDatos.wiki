@@ -1,5 +1,5 @@
 # Índice
-1. [Introduccion](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#introducci%C3%B3n)
+1. [Introducción](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#introducci%C3%B3n)
 2. [Tema](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#tema-central)
 3. [Hipótesis y objetivos](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#hip%C3%B3tesis-y-objetivos)
 4. [Descripción de datos](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#descripci%C3%B3n-de-los-datos)
