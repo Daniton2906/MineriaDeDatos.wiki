@@ -1,12 +1,12 @@
 ![](https://d2ygrtdi28m8fp.cloudfront.net/corporateAssets/Netflix_Logo_DigitalVideo_0701.jpg)
-## Introducción
+# Introducción
 
 Con el paulatino crecimiento de sitios web de streaming como Netflix, cada día son más las personas que cuentan con un servicio de este tipo, y con el basto catálogo que tienden a ofrecer, surge la seria duda de qué película podría ser del gusto del usuario. Considerando que una persona cuenta con una serie de preferencias, el sitio web le permite estar constantemente calificando los filmes que la plataforma ofrece, teniendo un sistema (hasta hace poco) de cinco estrelllas, siendo estas un medidor de qué tanto le gustó al usuario dicho filme.
 
 Con la minería de datos resulta posible entonces el predecir cual será el gusto de una persona dado su historial de preferencias, y dado el contexto en que la plataforma se ve, resulta provechoso tanto para los usuarios como para Netflix el que la página pueda recomendar favorablemente a su público respecto a los filmes que podrían o no gustarle.
 
 
-## Temática o problemática central (y cómo se abordará inicialmente)
+# Tema central
 
 El proyecto se enfocará en el catálogo de filmes que la platatorma de straming Netflix ofrece, y junto a ello con el historial de calificaciones que cada usuario le ha dado a las películas que ha visto considerando además la fecha en que se hizo. Con esto se buscará predecir cómo es que una persona calificará un filme dada una serie de evaluaciones que realizó.
 
@@ -32,7 +32,7 @@ Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a 
 
 Este algoritmo sigue la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llegue a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
 
-## Descripción de los datos:
+# Descripción de los datos:
 Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (para mas detalles acerca del premio ver http://www.netflixprize.com).
 
 La información entregada consiste en más de 100 millones de evaluaciones (ratings) de cerca de 480 mil usuarios de Netflix escogidos de manera aleatoria y anónima sobre más de 17 mil películas.
@@ -49,7 +49,7 @@ Según lo que se puede apreciar en la figura, la primera línea corresponde a un
 
 La información entregada está dividida en cuatro archivos de texto con un peso 500 MB cada uno.
 
-## Exploración de los datos:
+# Exploración de los datos:
 Dada la explicación anterior sobre el formato de los datos, ahora se va a explicar la forma en que se manejaron para su posterior exploración.
 
 Mediante el uso de herramientas de Python, primero se decidió separar cada película con sus evaluaciones en un archivo de texto propio. El siguiente código muestra como se hizo este proceso:
@@ -80,7 +80,7 @@ Esto se hacía para cada uno de los archivos de texto que contenía toda la info
 El motivo de separar la información por películas es que después se iba a poder hacer una reducción menos tediosa de la información, dado que el procesamiento continuo de tal cantidad de datos podría generar retrasos innecesarios.
 Después del procesamiento de los datos, se hicieron distintas separaciones de la información tales como:
 
-### Cantidad de evaluaciones recibidas por película
+## Cantidad de evaluaciones recibidas por película
 Este análisis tenía por objetivo encontrar si había alguna diferencia significativa en la cantidad de evaluaciones recibidas por cada película. En primer lugar se notó que las 1000 películas menos evaluadas tenían menos de 100 evaluaciones (el mínimo es 3 evaluaciones recibidas), esta información está representada por la siguiente figura:
 
 ![Películas menos evaluadas](http://gdurl.com/CqCg)
@@ -93,7 +93,7 @@ Esto nos muestra una gran dispersión de datos, por lo que podría ser necesario
 
 ![Evaluaciones por película](http://gdurl.com/kyH8)
 
-### Cantidad de evaluaciones hechas por usuario
+## Cantidad de evaluaciones hechas por usuario
 
 Había que revisar que tipo de usuarios se tienen acorde al número de evaluaciones que han hecho, para esto fue necesario hacer un procesamiento de los archivos obtenidos antes de manera que ahora se clasificaran las evaluaciones según el usuario que las hizo, el siguiente código muestra el procesamiento hecho en Python:
 ```python
@@ -144,7 +144,7 @@ La mayoría se concentra en alrededor de 1000 evaluaciones hechas, pero también
 
 Como dato curioso, si bien no sale ilustrado en la figura anterior, el usuario más activo había evaluado casi todas las 17.700 películas. Usuarios con alta cantidad de evaluaciones pueden servir para corrobar la efectividad del predictor (se predice sobre películas que estos usuarios ya evaluaron).
 
-### Promedio de los ratings recibidos por película.
+## Promedio de los ratings recibidos por película.
 
 Era necesario corrobar como es la distribucion de los rating recibidos para cada película. Esto para ver si existía una variedad con respecto a la evaluaciones que las películas reciben, es decir, que no haya un exceso de película bien evaluadas o un exceso mal evaluado. El tener esos casos podría entorpecer la funcionamiento del recomendador a desarrollar. Sin embargo, lo que se ve en la siguiente figura es que existe una distribución concentrada en evaluaciones cercanas a las tres estrellas:
 
@@ -152,10 +152,10 @@ Era necesario corrobar como es la distribucion de los rating recibidos para cada
 
 El uso del promedio como medio para verificar lo explicado anteriormente podría no ser la mejor manera (algunas películas con pocas evaluaciones podrían tener promedios más sesgados), pero de todas formas permite un buen acercamiento para concluir que existe una distribución más o menos cómoda donde el recomendador pueda funcionar.
 
-## Experimentos
+# Experimentos
 Finalmente, el trabajo final realizado para este proyecto se puede separar en tres experimentos.
 
-### Experimento 1
+## Experimento 1
 Este experimento era un primer acercamiento en métodos para predecir ranking. Se eligió usar dos métodos diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
 
 El **filtrado colaborativo** para sistemas recomendadores se basa en encontrar patrones similares en el comportamiento de ciertos usuarios, donde el enfoque puede ser basado en usuarios o en películas (o items). Para el caso basado en usuarios (UC-CF): "si cierto grupo de usuarios evaluaron A, B y C de cierto modo, otro usuario que evaluo A y B se manera similar, tenderá a evaluar C de la misma forma que los otros usuarios". Por otro lado, para el caso basado en items (IB-CF): "usuarios que evaluan película X de cierto modo, evaluan Y de un modo determinado". La siguiente imagen ilustra lo explicado recién.
@@ -250,20 +250,20 @@ Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD
 
 Si bien vemos que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, vemos que el desempeño en precisión de IB-CF bajo en mayor cantidad que SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
 
-### Experimento 2
+## Experimento 2
 
-### Experimento 3
+## Experimento 3
 
-## Conclusiones
+# Conclusiones
 
-## Planificación futura
+# Planificación futura
 
 Se intentara seguir con la idea inicial ya que los resultados que se pueden obtener son interesantes de analizar.
 Se probará con varios algoritmos de predicción para luego estudiar el porcentaje de acierto de cada uno y poder encontrar el mejor para las características del dataset.
 También analizar los resultados obtenidos con los algoritmos para una porción del dataset muy dispersos y otros muy concentrados.
 
 
-## Retroalimentación de Hitos 1 y 2:
+# Retroalimentación de hitos anteriores
 
 Posterior a la entrega del primer hito, se organizó una reunión con la profesora Bárbara Poblete en la que se aconsejaron una serie de métodos y formas de realizar el proyecto. En particular se intentó implementar la factorización matricial dado que en python hay una serie de librerías que apoyan esta metodología y que podían permitir lograr el objetivo del proyecto. Además se aconsejó el usar la librería pyreclab, la cual sirve para hacer problemas muy parecidos al que se tenía planteado. 
 
@@ -273,7 +273,7 @@ Por otro lado, la falta de exploración y resultados, por esto, gran parte del h
 
 Para el hito 2, lo único rescatable fue la sugerencia de usar el método Factorization Machine sugerido por uno de los compañeros del curso. Además, se retomó la sugerencia de usar reglas de asociación para probar que resultados interesantes podrían salir.
 
-## Bibliografía
+# Bibliografía
 
 Los siguientes enlaces fueron visitados tanto para uso de librerías como para información sobre las técnicas/métodos usados en este proyecto:
 * [Factorizacion matricial](http://gresysrec.blogspot.cl/2017/10/factorizacion-matricial-para-recsys.html)
