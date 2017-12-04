@@ -30,10 +30,22 @@ Y un usuario nuevo calificó ese mismo día unos filmes de la siguiente manera:
 
 Es bastante probable que el 9 de agosto del 2005 el usuario le hubiera puesto a “Shrek 2” un 5/5. Por lo que el sitio debería recomendar esta cinta dado el historial de preferencias de la persona.
 
-Este algoritmo sigue la idea de recomendación básica en que una persona está sujeta a pensar parecido a una serie de personas con gustos similares, tal como uno toma influencia de la opinión de un amigo al hablar bien de un filme, el plan es que el mismo juicio del público que visita constantemente Netflix sirva para hacer que más y más gente llegue a filmes que podrían ser de su agrado. Y así es como se pretende abordar la problemática tal que se pueda pronosticar todas las posibles calificaciones de todos los usuarios del detaset para todas las películas que se encuentran registradas en el sitio.
+# Hipótesis y objetivos
+
+Dada la descripción del tema que motivo nuestro proyecto, la hipótesis a comprobar es la siguiente:
+
+_"Se puede saber cómo una persona evaluará una película antes que esta la vea a partir de como otros la evaluaron y como esa persona ha evaluado otras películas"_.
+
+# Objetivos
+
+Para el desarrollo del proyecto, se propusieron los siguientes objetivos:
+
+- Probar distintos métodos para predecir evaluaciones. 
+- Medir efectividad usando métricas apropiadas. 
+- Concluir respecto a los métodos usados, constrastando ventajas o desventajas de cada uno.
 
 # Descripción de los datos:
-Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (para mas detalles acerca del premio ver http://www.netflixprize.com).
+Los datos fueron liberados para una competición que organizó Netflix llamada “Netflix Prize”, que buscaba encontrar el mejor algoritmo recomendador (más detalles revisar bibliografía).
 
 La información entregada consiste en más de 100 millones de evaluaciones (ratings) de cerca de 480 mil usuarios de Netflix escogidos de manera aleatoria y anónima sobre más de 17 mil películas.
 
