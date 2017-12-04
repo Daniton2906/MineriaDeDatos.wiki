@@ -254,7 +254,9 @@ Si bien vemos que el desempeño de ambas técnicas disminuyó (lo que era espera
 
 ### Experimento 3
 
-### Planificación futura
+## Conclusiones
+
+## Planificación futura
 
 Se intentara seguir con la idea inicial ya que los resultados que se pueden obtener son interesantes de analizar.
 Se probará con varios algoritmos de predicción para luego estudiar el porcentaje de acierto de cada uno y poder encontrar el mejor para las características del dataset.
