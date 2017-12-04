@@ -158,6 +158,37 @@ Finalmente, el trabajo final realizado para este proyecto se puede separar en tr
 ### Experimento 1
 Este experimento era un primer acercamiento en métodos para predecir ranking. Se eligió usar dos métodos diferentes: filtrado colaborativo (con dos variaciones) y factorización matricial.
 
+El **filtrado colaborativo** para sistemas recomendadores se basa en encontrar patrones similares en el comportamiento de ciertos usuarios, donde el enfoque puede ser basado en usuarios o en películas (o items). Para el caso basado en usuarios: "si cierto grupo de usuarios evaluaron A, B y C de cierto modo, otro usuario que evaluo A y B se manera similar, tenderá a evaluar C de la misma forma que los otros usuarios". Por otro lado, para el caso basado en items: "usuarios que evaluan película X de cierto modo, evaluan Y de un modo determinado"
+
+![](http://gdurl.com/Lb_h)
+
+Es necesario establecer una forma de cuantificar la similitud entre dos elementos. En este caso, el algoritmo implementado en la librería _pyreclab_ hace uso la similitud de *Pearson*. Finalmente, se realiza clustering sobre el conjunto de usuarios, clasificandolos según los k vecinos más cercanos (Knn). Para este experimento se decidió separar en 10 clusters y, aunque fue una decisión arbitraria, hubiera sido interesante analizar la efectividad del algoritmo si se variaba la cantidad de clusters.
+
+El uso de filtrado colaborativo puede presentar problemas con escasez de datos, escabilidad o de grey sheep (usuarios con opiniones poco comunes que no son beneficiados del filtrado).
+
+Luego, se decidió usar la técnica de **factorización matricial**, que consta de obtener factores de latencia para relacionar películas con usuario.
+La librería *pyreclab* ya tenía implementado un algoritmo que se basa principalmente en usar la técnica de *Singular Value Descomposition* (SVD). Tal método consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen:
+
+![](http://gdurl.com/MivP)
+
+La principales desventajas de usar SVD radican en la complejidad O(m2n) del algoritmo y que presenta problemas con matrices poco densas, lo que necesita un pre-llenado hecho de manera manual.
+
+**Manejo de datos para experimento 1**
+
+Dada la gran cantidad de datos usados, se decidió usar una porción reducida para reducir los tiempos de ejecución de los algoritmos. Para probar rendimientos se decidió variar con la cantidad de evaluaciones que se tienen para la misma cantidad de usuarios y películas. En particular, se decidió separar en grupos disjuntos de 10.000 usuarios, pero usando las mismas 1.000 películas (seleccionadas al azar). Usando datos conseguidos del procesamiento de datos hechos anteriormente, se separó 5 conjuntos de usuarios con distinta cantidad de evaluaciones hechas:
+
+| Dataset | Cantidad de evaluaciones |
+| ------------- | ------------- |
+| *data1* | 805353  |
+| *data2* | 491012  |
+| *data3* | 391070  |
+| *data4* | 329538  |
+| *data5* | 285781  |
+
+Donde *data1* posee los 10.000 usuarios con más evaluaciones hechas, y los otros dataset se les va asignando los siguientes 10.000 usuarios ordenados en evaluaciones hechas. Notar que la cantidad de evaluaciones posibles para una matriz de 10.000x1.000 es de un total de 10.000.000.
+
+Ya explicado un poco de los algoritmos usados y como se manejaron los datos, se presenta a continuación los resultados obtenidos para cada método usado, donde se decide probar la efectividad sacando del dataset 100 evaluaciones hechas (elegidas al azar), para ver que tan bien se predicen.
+
 **Filtrado colaborativo basado en usuarios (100 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
@@ -191,6 +222,9 @@ Este experimento era un primer acercamiento en métodos para predecir ranking. S
 | 285781  | 0,719406873 | 0,93288589 | 41 |
 | **Promedio**  | 0,744080931 | 0,934349527 | 37,8 |
 
+**Primer análisis**
+
+
 **Filtrado colaborativo basado en películas (10.000 predicciones).**
 
 | Evaluaciones  | MAE | RMSE  | Accuracy |
@@ -207,15 +241,10 @@ Este experimento era un primer acercamiento en métodos para predecir ranking. S
 | 285781  | 0,715318394 | 0,906832823 | 37 |
 | **Promedio**  | 0,699312815 | 0,889136253 | 33,5 |
 
+**Análisis final**
+
+
 ### Experimento 2
-
-Se decidió usar la técnica de factorización matricial para poder analizar los objetivos planteados en el punto anterior ya que de esta manera podemos obtener factores de latencia para relacionar películas con usuarios y así poder analizar que tan acertado es cada método.
-Se pueden usar varios métodos, en particular nosotros probamos el método SVD que consiste en separa la matriz en 3 sub-matices U, S y U^-1, como se muestra en la imagen:
-![](http://gdurl.com/MivP)
-para poder calcular la posible valoración que la persona u le hará a la película i mediante la siguiente formula:
-![](http://gdurl.com/N9PU)
-
-Por problemas el importar librerías no se pudo realizar la prueba con el algoritmo antes descrito, por o que aun no se puede analizar la eficacia del este método
 
 ### Experimento 3
 
