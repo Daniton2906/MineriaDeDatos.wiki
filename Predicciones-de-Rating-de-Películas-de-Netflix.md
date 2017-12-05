@@ -354,12 +354,14 @@ En efecto se puede predecir con cierta precisión la valoración que un usuarios
 
 Se observa claramente que el experimento que obtuvo mejor precisión es el realizado con Facorization Machine, lo que teóricamente es lógico, ya que es un método creado para soportar matrices dispersas. Luego se obtuvo un resultado cercano usando ambos tipos de filtrado colaborativo y por último se tiene los resultados obtenidos con la factorización matricial y el método de SVD.
 
+En el caso de las reglas de asociación, al analizar los resultados no se llegó a nada muy concluyente ya que aquellos datos con mejor desempeño fueron los que tuvieron peor support y confidence. Tampoco se lograron determinar reglas que permitieran predecir datos a futuro de forma destacable.
+
 # Planificación futura
 
-Se intentara seguir con la idea inicial ya que los resultados que se pueden obtener son interesantes de analizar.
+Se intentará seguir con la idea inicial ya que los resultados que se pueden obtener son interesantes de analizar.
 Se probará con varios algoritmos de predicción para luego estudiar el porcentaje de acierto de cada uno y poder encontrar el mejor para las características del dataset.
-También analizar los resultados obtenidos con los algoritmos para una porción del dataset muy dispersos y otros muy concentrados.
-
+También analizar los resultados obtenidos con los algoritmos para una porción del dataset muy dispersos y otros muy concentrados. Además de formas más eficientes de tratar algunos datos.
+Se intentará llegar a reglas más interesantes, como que porque a una persona le haya gustado algo, no le guste otra cosa y viceversa.
 
 # Retroalimentación de hitos anteriores
 
