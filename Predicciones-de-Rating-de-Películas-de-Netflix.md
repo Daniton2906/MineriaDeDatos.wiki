@@ -359,7 +359,9 @@ En el caso de las reglas de asociación, al analizar los resultados no se llegó
 # Planificación futura
 
 También analizar los resultados obtenidos con los algoritmos para una porción del dataset muy dispersos y otros muy concentrados. Además de formas más eficientes de tratar algunos datos.
+
 Se podría intentar conseguir otro dataset para agregar mas atributos para analizar, como el género de la película, el sexo del usuario o su edad y analizar si eso ayuda de alguna manera a las predicciones o si es útil para obtener otro tipo de relaciones.
+
 Se intentará llegar a reglas más interesantes, como que porque a una persona le haya gustado algo, no le guste otra cosa y viceversa.
 
 # Retroalimentación de hitos anteriores
