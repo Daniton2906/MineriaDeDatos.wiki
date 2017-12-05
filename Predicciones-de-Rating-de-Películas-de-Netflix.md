@@ -268,7 +268,22 @@ En el experimento 2 se utilizó un tipo de factorización matricial conocido com
 El objetivo de este experimento es analizar el precisión que nos entrega esta librería al usar sus métodos.
 
 Primero se intentó analizar todos los datos a la vez, pero eran muchos y tomaba demasiado tiempo, por lo que se optó
-por usar una porción de estos. Del total de los datos se utilizó los 3000 que mas valoraciones habian hecho, los 3000 que menos hicieron y los 3000 que se encontraban en la mitad de la cantidad de valoraciones realizadas.
+por usar una porción de estos. Del total de los datos se utilizó los 3000 que mas valoraciones habían hecho, los 3000 que menos hicieron y los 3000 que se encontraban en la mitad de la cantidad de valoraciones realizadas.
+
+En un principio se realizó este experimento para 100 usuarios de los grupos antes descritos con los siguientes resultados
+en precisión:
+![](http://gdurl.com/aVFK)
+
+Aquí se nota claramente que los con mejor precisión son los que obtuvieron mas valoraciones, mientras los otros dos grupos
+no tuvieron un buen resultados, ya que ambos estan cerca de 0.01
+
+Se obtuvieron los siguientes promedios de las mediciones anteriores:
+
+-100 con mas valoraciones:0.492
+
+-100 del grupo medio:0.015
+
+-100 con menos valoraciones: 0.012
 
 ## Experimento 3
 Para el tercer experimento se probó con Reglas de Asociación. La idea en este caso es poder recomendar filmes a usuarios, dada la frecuencia que ciertas películas son recomendadas juntas, dándose itemsets de cintas bien valoradas por un conjunto de usuarios, cosa de poder encontrar pares frecuentes entre el total de los datos.
