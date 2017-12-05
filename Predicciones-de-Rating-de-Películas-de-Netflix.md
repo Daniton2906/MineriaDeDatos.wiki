@@ -285,6 +285,11 @@ Se obtuvieron los siguientes promedios de las mediciones anteriores:
 
 -100 con menos valoraciones: 0.012
 
+Luego se decidió aumentar la cantidad de usuarios a 3000 en cada grupo, se aplicó el mismo experimento obteniendo 
+los siguientes resultado:
+![](http://gdurl.com/n9qY)
+
+
 ## Experimento 3
 Para el tercer experimento se probó con Reglas de Asociación. La idea en este caso es poder recomendar filmes a usuarios, dada la frecuencia que ciertas películas son recomendadas juntas, dándose itemsets de cintas bien valoradas por un conjunto de usuarios, cosa de poder encontrar pares frecuentes entre el total de los datos.
 
