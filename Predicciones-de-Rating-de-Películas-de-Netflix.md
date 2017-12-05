@@ -275,7 +275,7 @@ en precisión:
 ![](http://gdurl.com/aVFK)
 
 Aquí se nota claramente que los con mejor precisión son los que obtuvieron mas valoraciones, mientras los otros dos grupos
-no tuvieron un buen resultados, ya que ambos estan cerca de 0.01
+no tuvieron un buen resultados, ya que ambos estan cerca de 0.01.
 
 Se obtuvieron los siguientes promedios de las mediciones anteriores:
 
@@ -288,6 +288,16 @@ Se obtuvieron los siguientes promedios de las mediciones anteriores:
 Luego se decidió aumentar la cantidad de usuarios a 3000 en cada grupo, se aplicó el mismo experimento obteniendo 
 los siguientes resultado:
 ![](http://gdurl.com/n9qY)
+Se mantuvieron los resultados de la parte anterior, los con mas valoraciones cerca del 0.5, mientras que los otros grupos
+muy por de bajo, obteniendo resultados cercanos al 0.02.
+
+Con los siguientes promedios:
+
+-3000 con mas valoraciones:0.432
+
+-3000 del grupo medio:0.033
+
+-3000 con menos valoraciones:0.025
 
 
 ## Experimento 3
