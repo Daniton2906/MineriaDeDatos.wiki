@@ -263,7 +263,7 @@ Si bien se puede ver que el desempeño de ambas técnicas disminuyó (lo que era
 
 ## Experimento 2
 
-En el experimento 2 se utilizó un tipo de factorización matricial conocido como Factorization Machine, el cual a priori funciona mejor con matrices poco densas, como es el caso de estos datos. Para esto se utilizó la librería _lightFM_.
+En el experimento 2 se utilizó un tipo de factorización matricial conocido como *Factorization Machine*, el cual a priori funciona mejor con matrices poco densas, como es el caso de estos datos. Para esto se utilizó la librería _lightFM_.
 
 El objetivo de este experimento es analizar la precisión que nos entrega esta librería al usar sus métodos.
 
@@ -301,7 +301,7 @@ Con los siguientes promedios:
 
 
 ## Experimento 3
-Para el tercer experimento se probó con Reglas de Asociación. La idea en este caso es poder recomendar filmes a usuarios, dada la frecuencia que ciertas películas son recomendadas juntas, dándose itemsets de cintas bien valoradas por un conjunto de usuarios, cosa de poder encontrar pares frecuentes entre el total de los datos.
+Para el tercer experimento se probó con **reglas de asociación**. La idea en este caso es poder recomendar filmes a usuarios, dada la frecuencia que ciertas películas son recomendadas juntas, dándose itemsets de cintas bien valoradas por un conjunto de usuarios, cosa de poder encontrar pares frecuentes entre el total de los datos.
 
 Para esto primero se filtraron los datos solo conservándose solo aquellos cuyo rating fuera mayor a 3, de esa forma solo se tendrían aquellas películas que fueran calificadas como buenas o muy buenas. A partir de esto, para poder realizar las reglas de asociación se generaron matrices en donde las filas representaban a los usuarios y las columnas las películas. Aquí si la celda era un 1, significaba que el usuario vio la película y le gustó, mientras que si era un 0 implicaba que o no la había visto o no le gustó. Esto se volvió altamente ineficiente ya que al haber filas con una gran cantidad de 0s y un par de 1s, se obtuvo mucho espacio sin información significante. Por lo mismo la cantidad de películas tuvo que reducirse a 1.000, dando en alrededor de 800.000 usuarios
 
@@ -358,7 +358,7 @@ En resumen y dados los diversos experimentos que se realizaron, en general no se
 
 # Decisiones futuras
 
-De acuerdo con lo concluido, quedaron muchos campos por explorar en la tarea de analizar el comportamiento de los algoritmos aplicados. Por ejemplo, el uso del filtrado colaborativo necesita definir de cuantificar similitud entre elementos y se decidió usar la similitud de _pearson_, sería interesante haber investigado más sobre otras formas de definir similitud. Siguiendo la misma línea, faltó un análisis sobre el óptimo de clusters elegidos para generar grupos
+De acuerdo con lo concluido, quedaron muchos campos por explorar en la labor de analizar el comportamiento de los algoritmos aplicados. Por ejemplo, el uso del filtrado colaborativo necesita definir de cuantificar similitud entre elementos y se decidió usar la similitud de _pearson_, sería interesante haber investigado más sobre otras formas de definir similitud. Siguiendo la misma línea, faltó un análisis sobre el óptimo de clusters elegidos para generar grupos
 
 También faltó analizar los resultados que se obtendrían con los algoritmos para porciones de datos más distintas, con respecto a la cantidad de valoraciones usadas. Por ejemplo, intentar con datos muy dispersos y otros muy concentrados.
 
