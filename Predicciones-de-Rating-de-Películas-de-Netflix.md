@@ -259,7 +259,7 @@ Dados estos resultados, se decide hacer una nueva prueba solo usando IB-CF y SVD
 
 ### Análisis final
 
-Si bien podemos ver que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, vemos que el desempeño en precisión de IB-CF bajo en mayor cantidad que el de SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
+Si bien se puede ver que el desempeño de ambas técnicas disminuyó (lo que era esperable), en este caso se tiene un resultado distinto. Se puede apreciar que SVD presenta errores más bajos y una mejor precisión (33,5%) que lo obtenido con IB-CF (30,5%). En particular, se ve que el desempeño en precisión de IB-CF bajo en mayor cantidad que el de SVD (el primero bajo cerca de 10 puntos, mientras que el segundo solo 4 puntos aproximadamente). De esto último se podría desprender que el uso de factorización matricial resiste mejor la escasez de datos que el uso de filtrado colaborativo.
 
 ## Experimento 2
 
@@ -350,7 +350,7 @@ plot(rules, method="grouped")
 ```
 ![Gráfico de las reglas generadas](https://image.ibb.co/htYjsw/IMG_2017_12_05_03_01_19.jpg)
 # Conclusiones
-En efecto se puede predecir con cierta precisión la valoración que un usuarios le dará a otra película, aunque esta no supera el 50%, o cual no es perfecto pero ya es un indicio que puede ser útil para dar sugerencias algo acertadas a usuarios.
+Dados los diversos experimentos que se realizaron en general se obtuvieron buenos resultados dentro de lo esperado respecto al objetivo propuesto. Esto ya que, en efecto, se puede predecir con cierta precisión la valoración que un usuarios le dará a otra película, aunque esta no supera el 50%, o cual no es perfecto pero ya es un indicio que puede ser útil para dar sugerencias algo acertadas a usuarios.
 
 Se observa claramente que el experimento que obtuvo mejor precisión es el realizado con Facorization Machine, lo que teóricamente es lógico, ya que es un método creado para soportar matrices dispersas. Luego se obtuvo un resultado cercano usando ambos tipos de filtrado colaborativo y por último se tiene los resultados obtenidos con la factorización matricial y el método de SVD.
 
