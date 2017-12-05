@@ -350,19 +350,21 @@ plot(rules, method="grouped")
 ```
 ![Gráfico de las reglas generadas](https://image.ibb.co/htYjsw/IMG_2017_12_05_03_01_19.jpg)
 # Conclusiones
-Dados los diversos experimentos que se realizaron en general se obtuvieron buenos resultados dentro de lo esperado respecto al objetivo propuesto. Esto ya que, en efecto, se puede predecir con cierta precisión la valoración que un usuarios le dará a otra película, aunque esta no supera el 50%, o cual no es perfecto pero ya es un indicio que puede ser útil para dar sugerencias algo acertadas a usuarios.
-
-Se observa claramente que el experimento que obtuvo mejor precisión es el realizado con Facorization Machine, lo que teóricamente es lógico, ya que es un método creado para soportar matrices dispersas. Luego se obtuvo un resultado cercano usando ambos tipos de filtrado colaborativo y por último se tiene los resultados obtenidos con la factorización matricial y el método de SVD.
+Se observa claramente que el experimento que obtuvo mejor precisión es el realizado con Factorization Machine, lo que teóricamente es lógico, ya que es un método creado para soportar matrices dispersas. Dado que Factorization Machine está basado en el uso de factorización matricial, se esperaban mejores resultados. Los métodos de filtrado colaborativo mostraron que poseen un peor desempeño al disminuir la cantidad de datos conocidos.
 
 En el caso de las reglas de asociación, al analizar los resultados no se llegó a nada muy concluyente ya que aquellos datos con mejor desempeño fueron los que tuvieron peor support y confidence. Tampoco se lograron determinar reglas que permitieran predecir datos a futuro de forma destacable.
 
-# Planificación futura
+En resumen y dados los diversos experimentos que se realizaron, en general no se obtuvieron buenos resultados dentro de lo esperado respecto al objetivo propuesto. Ante la imposibilidad de predecir más de la mitad de los resultados, se da cuenta que todavía queda mucho que mejorar en el área de sistemas recomendadores. Sin embargo, las herramientas implementadas pueden servir de complemento o tener otro tipo de aplicaciones con el objetivo de entregar información útil (como el generar una lista de recomendaciones dadas ciertas preferencias).
 
-También analizar los resultados obtenidos con los algoritmos para una porción del dataset muy dispersos y otros muy concentrados. Además de formas más eficientes de tratar algunos datos.
+# Decisiones futuras
 
-Se podría intentar conseguir otro dataset para agregar mas atributos para analizar, como el género de la película, el sexo del usuario o su edad y analizar si eso ayuda de alguna manera a las predicciones o si es útil para obtener otro tipo de relaciones.
+De acuerdo a lo concluido, quedaron muchos campos por explorar en la tarea de analizar el comportamiento de los algoritmos aplicados. Por ejemplo, el uso del filtrado colaborativo necesita definir de cuantificar similitud entre elementos y se decidió usar la similitud de _pearson_, sería interesante haber investigado más sobre otras formas de definir similitud. Siguiendo la misma línea, faltó un análisis sobre el óptimo de clusters elegidos para generar grupos
 
-Se intentará llegar a reglas más interesantes, como que porque a una persona le haya gustado algo, no le guste otra cosa y viceversa.
+También faltó analizar los resultados que se obtenían con los algoritmos para una porciones de datos más distintas, con respecto a la cantidad de valoraciones usadas. Por ejemplo, intentar con datos muy dispersos y otros muy concentrados.
+
+Se podría intentar conseguir otro dataset para agregar más atributos para analizar, como el género de la película, el sexo del usuario o su edad. Analizar si agregar esos atributos ayuda de alguna manera a las predicciones o si es útil para obtener otro tipo de relaciones.
+
+Finalmente, sería interesante ir un poco más allá de solo predecir valoraciones y llegar a reglas más interesantes, como porque a una persona que le haya gustado una película, no le guste otra y viceversa.
 
 # Retroalimentación de hitos anteriores
 
@@ -376,11 +378,11 @@ Para el hito 2, lo único rescatable fue la sugerencia de usar el método _Facto
 
 # Bibliografía
 
-Los siguientes enlaces fueron visitados tanto para uso de librerías como para información sobre las técnicas/métodos usados en este proyecto:
+Además de la materia vista en el curso, los siguientes enlaces fueron visitados tanto para uso de librerías como para información sobre las técnicas/métodos usados en este proyecto:
 * [Datos usados](https://www.kaggle.com/netflix-inc/netflix-prize-data)
 * [Sobre el Netflix Prize](https://en.wikipedia.org/wiki/Netflix_Prize)
-* [Factorizacion matricial](http://gresysrec.blogspot.cl/2017/10/factorizacion-matricial-para-recsys.html)
 * [Filtrado colaborativo](https://en.wikipedia.org/wiki/Collaborative_filtering)
+* [Factorizacion matricial](http://gresysrec.blogspot.cl/2017/10/factorizacion-matricial-para-recsys.html)
+* [Factorization Machine](https://getstream.io/blog/factorization-machines-recommendation-systems/)
 * [Librería Pyreclab](https://github.com/gasevi/pyreclab)
 * [Librería Lightfm](https://github.com/lyst/lightfm)
-* [Factorization Machine](https://getstream.io/blog/factorization-machines-recommendation-systems/)
