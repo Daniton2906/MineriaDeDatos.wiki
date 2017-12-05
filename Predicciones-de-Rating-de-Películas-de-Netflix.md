@@ -311,7 +311,7 @@ Para esto primero se filtraron los datos solo conservándose solo aquellos cuyo 
 | Usuario 2  | 1 | 1 | 0 |
 | Usuario 3  | 1 | 0 | 0 |
 
-Para procesar los datos se usaron scripts de python, dándose un programa que primero ordenó las películas por usuario, para luego generar la matriz a través de esos datos.
+Para procesar los datos se usaron los scripts de python ordenador.py y generador_de_matrices.py, dándose un programa que primero ordenó las películas por usuario, para luego generar la matriz a través de esos datos.
 
 Con la matriz de datos se generó un archivo .csv el cual se importó a R para poder trabajar sobre los datos. Allí se ejecutaron los comandos vistos en clases para obtener resultados al respecto de las reglas de asociación.
 
