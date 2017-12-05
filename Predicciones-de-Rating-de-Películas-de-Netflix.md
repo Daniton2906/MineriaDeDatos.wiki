@@ -263,6 +263,12 @@ Si bien podemos ver que el desempeño de ambas técnicas disminuyó (lo que era 
 
 ## Experimento 2
 
+En el experimento 2 se utilizó un tipo de factorización matricial conocido como Factorization Machine, el cual a priori funciona mejor con matrices poco densas, como es el caso de estos datos. Para esto se utilizo la librería lightFM.
+El objetivo de este experimento es analizar el precisión que nos entrega esta librería al usar sus métodos.
+
+Primero se intentó analizar todos los datos a la vez, pero eran muchos y tomaba demasiado tiempo, por lo que se optó
+por usar una porción de estos. Del total de los datos se utilizó los 3000 que mas valoraciones habian hecho, los 3000 que menos hicieron y los 3000 que se encontraban en la mitad de la cantidad de valoraciones realizadas.
+
 ## Experimento 3
 
 # Conclusiones
