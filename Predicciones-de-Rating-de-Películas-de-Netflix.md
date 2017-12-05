@@ -337,18 +337,18 @@ inspect(items.sorted)
 ```R
 itemFrequencyPlot(peliculas, topN=10, type="absolute", main="Item Frequency")
 ```
-![](https://ibb.co/gqGR5G)
+![Itemsets más frecuentes](https://image.ibb.co/c6VVXw/IMG_2017_12_05_02_55_54.jpg)
 ```R
 rules <- apriori(peliculas, parameter=list(support=0.001, confidence=0.5))
 rules.sorted <- sort(rules, by="lift")
 rules.sorted.first10 <- head(rules.sorted, 10)
 inspect(rules.sorted.first10)
 ```
-![](https://ibb.co/czZqXw)
+![Reglas de asociación ordenadas por el lift](https://image.ibb.co/fCTvzb/IMG_2017_12_05_03_01_15.jpg)
 ```R
 plot(rules, method="grouped")
 ```
-![](https://ibb.co/mGtTKb)
+![Gráfico de las reglas generadas](https://image.ibb.co/htYjsw/IMG_2017_12_05_03_01_19.jpg)
 # Conclusiones
 En efecto se puede predecir con cierta precisión la valoración que un usuarios le dará a otra película, aunque esta no supera el 50%, o cual no es perfecto pero ya es un indicio que puede ser útil para dar sugerencias algo acertadas a usuarios.
 
