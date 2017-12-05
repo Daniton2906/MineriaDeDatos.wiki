@@ -285,42 +285,40 @@ Para procesar los datos se usaron scripts de python, dándose un programa que pr
 
 Con la matriz de datos se generó un archivo .csv el cual se importó a R para poder trabajar sobre los datos. Allí se ejecutaron los comandos vistos en clases para obtener resultados al respecto de las reglas de asociación.
 
-```python
-# make_customer_file: str dict int -> None
-# Crear archivo con la cantidad de evaluaciones que hizo cada cliente
-def make_customer_file(filename, d, max_id=17770):
-    print("Leyendo archivos movie")
-    m = Printer(max_id)
-    new_filename = d['output_name'] + ".csv"
-    fd = open(new_filename, "w")
-    fd.write("customerid," + d['column_name'] + "\n")
-
-    customer_array = MyArrayList()
-    for i in range(1, max_id + 1):
-        m.update()
-        with open(filename + str(i) + ".txt") as infile:
-            for line in infile:
-                if ':' in line:
-                    continue
-                else:
-                    customer_array.insert(line[:-1].split(","))
-
-    m.close()
-    print("Creando archivo "+new_filename)
-    m.reset(customer_array.get_length())
-
-    compare = d['compare']
-    customer_array.sort(compare)
-    for i in range(0, customer_array.get_length()):
-        m.update()
-        fd.write(customer_array.toLine(i))
-
-    m.close()
-    fd.close()
-    return customer_array.get_length() + 1
-
+```R
+peliculas <- as(a_list, "peliculas_netflix")
+frequentItems <- eclat(peliculas, parameter = list(supp = 0.07, maxlen = 15))
+items.sorted <- sort(frequentItems, by="support")
+inspect(items.sorted)
 ```
 
+| | items | support | count |
+| ------------- | ------------- | ------------- | ------------- |
+| 1 | {30: Pitcher and the Pin-Up} | 0.32957951 | 27276 |
+|2| {191: X2: X-Men United} |    0.30791445 | 25483 |
+|3| {175: Reservoir Dogs} |     0.29119140 | 24099 |
+|4| {197: Taking Lives} |     0.18105365 | 14984 |
+|5| {28: Lilo and Stitch} |      0.11562349 |  9569 |
+|6| {143: The Game} |     0.11370227 |  9410 |
+|7| {199: The Deer Hunter} |     0.10778154 |  8920 |
+|8| {175: Reservoir Dogs, 191: X2: X-Men United} | 0.09929918 |  8218 |
+|9| {30: Pitcher and the Pin-Up, 191: X2: X-Men United} |  0.09046641 |  7487 |
+
+```R
+itemFrequencyPlot(peliculas, topN=10, type="absolute", main="Item Frequency")
+```
+![](https://ibb.co/gqGR5G)
+```R
+rules <- apriori(peliculas, parameter=list(support=0.001, confidence=0.5))
+rules.sorted <- sort(rules, by="lift")
+rules.sorted.first10 <- head(rules.sorted, 10)
+inspect(rules.sorted.first10)
+```
+![](https://ibb.co/czZqXw)
+```R
+plot(rules, method="grouped")
+```
+![](https://ibb.co/mGtTKb)
 # Conclusiones
 
 # Planificación futura
