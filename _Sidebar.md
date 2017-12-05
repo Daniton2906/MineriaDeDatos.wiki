@@ -12,6 +12,6 @@
    - [Experimento 2](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#experimento-2)
    - [Experimento 3](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#experimento-3)
 7. [Conclusiones](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#conclusiones)
-8. [Planificación futura](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#planificaci%C3%B3n-futura)
+8. [Decisiones futuras](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#decisiones-futuras)
 9. [Retroalimentación recibida](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#retroalimentaci%C3%B3n-de-hitos-anteriores)
 10. [Bibliografía](https://github.com/Daniton2906/MineriaDeDatos/wiki/Predicciones-de-Rating-de-Pel%C3%ADculas-de-Netflix#bibliograf%C3%ADa)
