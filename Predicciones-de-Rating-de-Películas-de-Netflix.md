@@ -279,9 +279,9 @@ no tuvieron un buen resultados, ya que ambos estan cerca de 0.01.
 
 Se obtuvieron los siguientes promedios de las mediciones anteriores:
 
--100 con mas valoraciones:0.492
+-100 con mas valoraciones: 0.492
 
--100 del grupo medio:0.015
+-100 del grupo medio: 0.015
 
 -100 con menos valoraciones: 0.012
 
@@ -293,11 +293,11 @@ muy por de bajo, obteniendo resultados cercanos al 0.02.
 
 Con los siguientes promedios:
 
--3000 con mas valoraciones:0.432
+-3000 con mas valoraciones: 0.432
 
--3000 del grupo medio:0.033
+-3000 del grupo medio: 0.033
 
--3000 con menos valoraciones:0.025
+-3000 con menos valoraciones: 0.025
 
 
 ## Experimento 3
@@ -350,6 +350,9 @@ plot(rules, method="grouped")
 ```
 ![](https://ibb.co/mGtTKb)
 # Conclusiones
+En efecto se puede predecir con cierta precisión la valoración que un usuarios le dará a otra película, aunque esta no supera el 50%, o cual no es perfecto pero ya es un indicio que puede ser útil para dar sugerencias algo acertadas a usuarios.
+
+Se observa claramente que el experimento que obtuvo mejor precisión es el realizado con Facorization Machine, lo que teóricamente es lógico, ya que es un método creado para soportar matrices dispersas. Luego se obtuvo un resultado cercano usando ambos tipos de filtrado colaborativo y por último se tiene los resultados obtenidos con la factorización matricial y el método de SVD.
 
 # Planificación futura
 
