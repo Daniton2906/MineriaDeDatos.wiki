@@ -281,6 +281,46 @@ Para esto primero se filtraron los datos solo conservándose solo aquellos cuyo 
 | Usuario 2  | 1 | 1 | 0 |
 | Usuario 3  | 1 | 0 | 0 |
 
+Para procesar los datos se usaron scripts de python, dándose un programa que primero ordenó las películas por usuario, para luego generar la matriz a través de esos datos.
+
+Con la matriz de datos se generó un archivo .csv el cual se importó a R para poder trabajar sobre los datos. Allí se ejecutaron los comandos vistos en clases para obtener resultados al respecto de las reglas de asociación.
+
+```python
+# make_customer_file: str dict int -> None
+# Crear archivo con la cantidad de evaluaciones que hizo cada cliente
+def make_customer_file(filename, d, max_id=17770):
+    print("Leyendo archivos movie")
+    m = Printer(max_id)
+    new_filename = d['output_name'] + ".csv"
+    fd = open(new_filename, "w")
+    fd.write("customerid," + d['column_name'] + "\n")
+
+    customer_array = MyArrayList()
+    for i in range(1, max_id + 1):
+        m.update()
+        with open(filename + str(i) + ".txt") as infile:
+            for line in infile:
+                if ':' in line:
+                    continue
+                else:
+                    customer_array.insert(line[:-1].split(","))
+
+    m.close()
+    print("Creando archivo "+new_filename)
+    m.reset(customer_array.get_length())
+
+    compare = d['compare']
+    customer_array.sort(compare)
+    for i in range(0, customer_array.get_length()):
+        m.update()
+        fd.write(customer_array.toLine(i))
+
+    m.close()
+    fd.close()
+    return customer_array.get_length() + 1
+
+```
+
 # Conclusiones
 
 # Planificación futura
