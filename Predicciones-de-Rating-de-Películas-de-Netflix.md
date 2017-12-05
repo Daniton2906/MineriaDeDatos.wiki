@@ -382,3 +382,4 @@ Los siguientes enlaces fueron visitados tanto para uso de librerías como para i
 * [Filtrado colaborativo](https://en.wikipedia.org/wiki/Collaborative_filtering)
 * [Librería Pyreclab](https://github.com/gasevi/pyreclab)
 * [Librería Lightfm](https://github.com/lyst/lightfm)
+* [Factorization Machine](https://getstream.io/blog/factorization-machines-recommendation-systems/)
